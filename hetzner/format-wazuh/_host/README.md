@@ -3,11 +3,11 @@
 Runbook for maintaining the Hetzner VPS that hosts Wazuh for the Format
 environment.
 
-Last updated: 2026-11-15
+Last updated: 2026-11-29
 
 ## Current Verified State
 
-Last verified: 2026-11-15. See
+Last verified: 2026-11-29. See
 [maintenance-log.md](/Users/czibulapeter/Documents/GitHub/format-server-ops/hetzner/format-wazuh/_host/maintenance-log.md)
 for the inspection details.
 
@@ -17,8 +17,8 @@ for the inspection details.
 - Public IPv4: `116.203.114.188`
 - Public IPv6: `2a01:4f8:1c1c:9a62::1/64`
 - OS: Ubuntu 24.04.5 LTS
-- Running kernel: `6.8.0-149-generic`
-- Primary workload: Wazuh 4.14.10, package/systemd deployment
+- Running kernel: `6.8.0-151-generic`
+- Primary workload: Wazuh 4.14.11, package/systemd deployment
 - Active services: `wazuh-manager`, `wazuh-indexer`, `wazuh-dashboard`,
   `filebeat`
 - Recommended agent endpoint: `wazuh-agent.format.lu`
@@ -26,8 +26,8 @@ for the inspection details.
 - Portainer: not present by current deployment evidence
 - Wazuh indexer data: `/var/lib/wazuh-indexer`, bind-mounted from
   `/mnt/HC_Volume_104575658/wazuh-indexer`
-- Reboot state: reboot completed on 2026-11-15; no reboot marker remains
-- Remaining apt upgrades as of 2026-11-15: `snapd` deferred by Ubuntu phasing
+- Reboot state: approved reboot completed on 2026-11-29; no reboot marker remains
+- Remaining apt upgrades as of 2026-11-29: none
 - Public ingress: dashboard 443/tcp, agent events 1514/tcp, rate-limited SSH
   22/tcp. Enrollment 1515/tcp is blocked by UFW on IPv4 and IPv6.
 - Enrollment defense in depth: password required, automatic duplicate-agent
@@ -42,15 +42,18 @@ for the inspection details.
   `wazuh-local-alert-retention.timer`
 - Internal Wazuh log retention: 31 days through the existing
   `monitord.keep_log_days` setting
-- Storage after 2026-11-15 maintenance: root 65% used and indexer data
-  volume 45% used
+- Storage after 2026-11-29 maintenance: root 62% used and indexer data
+  volume 46% used
 - Full valid agent inventory: 13 remote agents active, 22 disconnected, none
   never connected; local manager active. All nine server agents were active.
 - Agent state: canonical Mac agent `043 MBP-PCZ` is active and reports
-  Wazuh 4.14.9. No endpoint software or VPN settings were changed in this
+  Wazuh 4.14.10. No endpoint software or VPN settings were changed in this
   round. The persistent VPN route exception is documented in the August 23 log.
+- Rule `110310` remains installed for privileged AD group changes. Email
+  is still disabled, Postfix stopped/disabled, and VO sender setup pending;
+  see [the alert runbook](rules/README.md). Routine changes remain searchable.
 - Configuration recovery copy: root-only
-  `/root/wazuh-maintenance-20261115-fc3hCe/config-before.tgz`; this is not an
+  `/root/wazuh-maintenance-20261129-52I4e0/config-before.tgz`; this is not an
   index-data backup. Prior incident evidence remains in the October 31
   maintenance directory.
   Historical archive remains at

@@ -43,6 +43,23 @@ Routine events retain their native rules (e.g. level 5 rules `60141` and
 indexed-alert retention and all agent settings are unchanged. Alerts are
 searchable in Wazuh only; no email or chat delivery is configured.
 
+## Email Delivery Pending
+
+Rechecked November 29, 2026: the intended recipient is
+`peter.czibula@format.lu`, with email restricted to rule `110310`.
+Peter selected `smtp.vo.lu` instead of Exchange after Exchange rejected
+the delivery tests with `550 5.7.60`. No successful test delivery was
+verified. Do not reuse Exchange credentials for VO.
+
+The mail handler is installed, but there is no active Wazuh integration,
+general email remains disabled, and Postfix is disabled/stopped. VO
+credentials have not been staged. To provide an approved VO sender, run
+`ssh -t format-wazuh /root/format-wazuh-vo-sender-setup` interactively;
+the password is hidden and stored only in a root-readable host file.
+Do not put credentials into chat, command arguments or Git. After staging,
+verify sender permission and a labeled test delivery before enabling only
+rule `110310`; keep routine changes searchable without emailing them.
+
 ## Verification
 
 - November 15, 2026: verified the installed SID list against AD and checked

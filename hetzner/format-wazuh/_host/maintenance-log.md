@@ -6,6 +6,74 @@ Wazuh health checks, and reboot decisions for `format-wazuh`.
 Do not record passwords, API tokens, backup passwords, registry credentials,
 certificate private keys, enrollment secrets, or other secrets here.
 
+## 2026-11-29 - Wazuh 4.14.11 And Kernel Reboot
+
+Window: approximately 18:08-18:22 CET. Wazuh host only; no cloud-service,
+Windows endpoint, AD, GPO, VPN, or mail-routing changes.
+
+- Confirmed SSH alias, hostname, public addresses, Ubuntu 24.04.5 LTS and
+  package/systemd deployment. Docker/Compose absent. All four Wazuh services,
+  UFW and Fail2ban active; no failed units. Kernel `6.8.0-149-generic`
+  running, with kernel 151 already installed and a pending reboot marker.
+- Root initially 65% used with 26 GiB available; index volume 47% used with
+  40 GiB available. Memory available 3.5 GiB, swap used 1.6 GiB. Wazuh
+  manager/indexer/dashboard were `4.14.10-1`; Filebeat `7.10.2-2`.
+- Created and inspected the root-only, 445 KiB configuration archive
+  `/root/wazuh-maintenance-20261129-52I4e0/config-before.tgz`.
+  It includes Wazuh/Filebeat configuration, certificates and agent keys,
+  firewall/SSH/GRUB, retention units, and the inactive mail handler/relay
+  configuration. Verified all four retained October incident artifacts against
+  their saved checksums. No current full index-data backup or restore verified;
+  the historical August 2025 archive remains untouched.
+- Refreshed APT metadata and simulated the upgrade: 16 upgrades, no package
+  additions/removals, no holds or deferrals. Downloaded all packages first.
+  Upgraded indexer first, then manager/dashboard to `4.14.11-1`, followed by
+  13 Ubuntu updates covering systemd/udev, SQLite and snapd. Preserved existing
+  configuration and disallowed removals. The existing Filebeat module 0.5
+  and template already matched the official 4.14.11 assets; no replacement.
+- Temporarily limited shard allocation to primaries and flushed with zero
+  failed shards. Stopped manager/Filebeat/dashboard for the indexer upgrade;
+  all 405 primaries recovered before continuing. Restored the original
+  allocation setting, retained the custom 3 GiB JVM heap, and validated the
+  manager configuration and rule `110310` before restarting ingestion.
+- Peter explicitly approved the reboot. Verified startup and fresh indexed
+  alerts before rebooting at 17:18:17 UTC. Confirmed the new boot ID and
+  kernel `6.8.0-151-generic`. No pending reboot marker, dpkg audit findings,
+  remaining APT upgrades, failed units or boot-journal errors.
+- After index recovery, dashboard returned its normal 302 redirect and
+  unauthenticated API/indexer requests returned 401. Filebeat output/TLS test
+  passed. Cluster settled to the expected single-node yellow: 405 active
+  primary shards, 31 unassigned replicas, no initializing/relocating shards or
+  pending tasks. Latest indexed alert at final check was seven seconds old.
+  Confirmed fresh post-reboot BDC, PDC and Exchange3 events.
+- All 90 alert indices retain `wazuh-alert-retention-90d`, with no policy
+  failures. Local cleanup completed successfully at 03:42:53 UTC before
+  maintenance; timer active after reboot. The deployed cleanup script/units
+  and privileged-group rule match Git. All four November 15 routine membership
+  test records remain searchable at level 5. No new AD test changes.
+- Vulnerability-feed refresh decompressed approximately 10 GiB of temporary
+  data after restart. It completed at 17:21:26 UTC, the scanner started at
+  17:21:27, and Wazuh cleared its temporary files automatically. Final root
+  62% used (28 GiB available), index volume 46% used (41 GiB available),
+  memory available 2.9 GiB and swap approximately 1 MiB.
+- Final agent inventory: 13 active remote agents, 22 disconnected, no
+  never-connected registrations. All nine server agents and `043 MBP-PCZ`
+  active; the Mac reports agent 4.14.10. Revoked agent 045 remains absent.
+- Manager configuration, agent keys, enrollment password, custom privileged
+  rule, firewall and Filebeat configuration preserved by checksum. Enrollment
+  still password-protected with duplicate replacement disabled; TLS certificate
+  valid through October 31, 2027. Public IPv4 1514 reachable, 1515 timed out;
+  IPv4/IPv6 firewall allowlists unchanged. SSH remains key-only, no forwarding.
+- Mail follow-up remains pending: no VO credentials staged, no active Wazuh
+  email integration, Postfix disabled/stopped, no SMTP listener. Existing
+  credentials stay root-only. No credentials reused or test email sent in
+  this round; see [email setup status](rules/README.md#email-delivery-pending).
+- No manual log/index/backup/kernel deletion, Docker prune, retention change,
+  endpoint upgrade, or privileged AD membership change.
+
+[Wazuh 4.14.11 release notes](https://github.com/wazuh/wazuh/releases/tag/v4.14.11)
+and [central component upgrade guide](https://documentation.wazuh.com/current/upgrade-guide/upgrading-central-components.html).
+
 ## 2026-11-15 - Privileged AD Group Alerting
 
 - Deployed level 12 rule `110310` for 18 verified privileged AD groups on
