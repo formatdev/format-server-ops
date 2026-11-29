@@ -37,7 +37,11 @@ Exclude transient or bulky paths:
 */cache/
 */.cache/
 */tmp/
+/source-opt-esst/deployment/portainer/data/prometheus/tsdb/lock
 ```
+
+The Prometheus exclusion is for the empty runtime lock file only. Keep the
+rest of the TSDB in scope and leave the live lock file in place.
 
 The live Portainer DB files are copied to
 `/opt/esst/deployment/portainer/backups/current-data-files/` before the

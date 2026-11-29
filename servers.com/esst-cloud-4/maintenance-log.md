@@ -6,6 +6,19 @@ Docker maintenance, and reboot decisions for `esst-cloud-4`.
 Do not record passwords, API tokens, backup passwords, registry credentials, or
 other secrets here.
 
+## 2026-11-29 - Duplicati EC4 Prometheus Lock Exclusion
+
+- The November 20–28 scheduled runs each reported one locked-file warning
+  for Portainer's zero-byte Prometheus TSDB lock file.
+- Added one literal exclusion to job 1, `esst-cloud-4 to NAS4`:
+  `/source-opt-esst/deployment/portainer/data/prometheus/tsdb/lock`.
+  Verified that the sources, existing filters, destination, credentials,
+  retention, and schedule stayed unchanged. The live file was not modified.
+- Checked the integrity of the pre-change server configuration snapshot at
+  `/root/duplicati-ec4-maintenance-20261129/server-before-lock-filter-175423.sqlite`.
+- No manual backup ran. Verify the November 29 scheduled run at 22:00 UTC
+  (23:00 CET) for the result after this change.
+
 ## 2026-04-25 - Duplicati EC4 Preparation
 
 Date: 2026-04-25
