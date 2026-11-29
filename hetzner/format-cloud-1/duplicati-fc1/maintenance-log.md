@@ -1,5 +1,14 @@
 # Duplicati FC1 Maintenance Log
 
+## 2026-11-29 - Verified Scheduled Backups After Key Pin
+
+- First pinned run (November 15, operation 304) and November 28 run
+  (operation 317) succeeded with zero warnings/errors and verified remote
+  manifests. Both catalogs include the same-day MariaDB and PePs dumps and
+  Portainer archive. The November 28 local files passed gzip verification.
+- No upgrade, manual backup or restore. See the
+  [maintenance record](../_host/maintenance-2026-11-29.md#duplicati-and-synology).
+
 ## 2026-11-15 - Scheduled SFTP Host Key Pin
 
 - Pinned the scheduled Synology job to the already trusted Ed25519 host key

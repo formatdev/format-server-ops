@@ -1,5 +1,19 @@
 # format-cloud-1 Host Maintenance Log
 
+## 2026-11-29 - End-Of-Month Maintenance
+
+- Applied all 20 host package updates across two passes, including Docker
+  Engine `29.10.1`, and rebooted into `6.8.0-151-generic`. No pending
+  packages, reboot marker or failed units. All 24 services recovered; both
+  Chargy login pages and the configured container health checks passed.
+- Updated Traefik to `3.7.20`, Cloudflared to `2026.11.2`, and Portainer
+  server/agent to `2.45.4 LTS`. Saved Cloudflared stack matches; all 24
+  services returned to 1/1.
+- Confirmed the first pinned Duplicati backup and latest November 28 backup
+  succeeded with zero warnings or errors. Both catalog same-day dumps and
+  the Portainer archive; no new restore was run.
+- [Detailed results, remaining updates and rollback archives](maintenance-2026-11-29.md).
+
 ## 2026-11-15 - Mid-Month Maintenance
 
 - Applied seven packages and rebooted into kernel `6.8.0-149-generic`;
