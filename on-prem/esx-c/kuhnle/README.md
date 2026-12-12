@@ -2,7 +2,7 @@
 
 Starter runbook for the `Kuhnle` VM on ESX-C.
 
-Last updated: 2026-10-31
+Last updated: 2026-12-12
 
 ## Known State
 
@@ -14,16 +14,14 @@ Last updated: 2026-10-31
 - Expected SSH identity: `~/.ssh/windows-admin_ed25519`
 - Role: production Windows member server for format.lu; SQLBase_SERVER1 is Running/Automatic.
 - Verified live state: confirmed domain-joined Windows member server on 2026-04-18.
-- Current maintenance: see [maintenance log](maintenance-log.md), October 31 entry.
-- Window closure: operator reports Kuhnle shut down on October 31 for HPE host firmware work, now in progress. Power state and firmware outcome were not independently verified; the following health results precede shutdown. Post-start SQLBase, local/domain access, trust, disks and security-agent checks remain pending.
-- Current access/update state: boot October 19 17:36:57, build 20348.5761. Both SSH aliases, domain lookup, secure-channel validation and SQLBase pass. Fresh scan succeeded with zero offered updates; CBS/WU restart flags clear. No checked cleanup/installer processes or FormatOps tasks were present. The intervening recovery/boot sequence was not observed by this task.
-- Follow-up: 19 non-empty updater/temporary-file rename strings remain. C: has 20.23 GiB free and D: 33.07 GiB; volumes are Healthy. WinRM remains Stopped/Disabled. ESET and all four checked Panda services are Running/Automatic. October 30 profile errors include access-denied/file-in-use and temporary-profile fallback; no profile was modified or deleted.
-- WatchGuard follow-up: bounded Application Error query returns 12 daily HealthCheck crashes on October 10-21, latest October 21 20:30:48, with the old 1.19.0.1 launcher and c0000005 fault. Agent now registers 1.25.14.0000 / package 2.31.00 installed October 22. Signed HealthCheck/launcher files are 1.25.15.0, modified October 23. No later crash was returned; successful scheduled execution and cloud protection health remain unverified, so do not declare the fault fixed solely from event absence.
-- EDR Core remains registered as protection 8.00.26.0012 / package 13.01.15. Product/package/plugin version differences alone do not establish a mismatch. Applied ESET/EDR coexistence policies remain outside this inspection; see the October 10 investigation before proposing a security-software change.
-- Investigation: a likely RPC endpoint-mapper/NTLM policy conflict is documented in the September 13 log. The test set EnableAuthEpResolution=0 before reboot, but its configured value was already back to 1 after startup. No durable exception or shared-policy edit was made; NTLM blocking remains unchanged. A lasting Kuhnle-only correction needs separate approval.
-- October 10 recurrence: EnableAuthEpResolution remains 1 with Default Domain Policy as the RSoP source. Account lookup reports a trust-related error while Test-ComputerSecureChannel and nltest channel query pass. This partial failure does not justify a machine-password reset or domain rejoin; preserve working local access and use the existing policy audit for the next correction.
-- October 31 access recheck supersedes that failed-access status: lookup and both aliases now pass with EnableAuthEpResolution still 1. No new RSoP audit or controlled policy test was performed; persistence across another restart remains unproven.
-- Subsequent [PDC/BDC policy audit](../../kerberos-ntlm-gpo-audit-2026-09-13.md) found Default Domain Policy enforced, an edge/domain-exception mismatch, and other conflicting settings. A normal child-OU exception cannot override the RPC setting; use the audit's correction plan instead of assuming a simple local exception will persist.
+- Current maintenance: see [December 12 inspection](maintenance-log.md#2026-12-12---maintenance-and-update-inspection). SQLBase and both SSH aliases work. C: 16.25 GiB free. WatchGuard's third-party uninstall task logs ESET removal activity aligned with MSI error 5004. ESET remains running.
+- November 29 baseline follows. See the December 12 log for current servicing, backup and event findings.
+- Boot November 15 14:20:50 CET, build 20348.5870. Fresh scan offered zero updates; CBS/WU flags clear. C: 19.89/49.37 GiB free/total; D: 33.68/49.98 GiB, both Healthy.
+- SQLBase, local/domain SSH, SID lookup and secure-channel test now pass. This supersedes November 15's access failure; the recovery sequence was not observed. RPC endpoint authentication remains 1; no durable policy correction or further restart recovery was tested.
+- ESET and sampled Panda services are Running/Automatic. Dedicated seven-day query returned 252 ESET Server Security MSI 5004 events, all password-blocked uninstall attempts. No bypass, removal or security-policy change was attempted; initiating management task remains unknown.
+- Rename queue: 1,542 non-empty strings, including 1,536 ESET-related (1,025 distinct), all sampled ESET sources absent and current ekrn.exe not queued. Existing MSI worker was CPU-idle in a five-second sample. No queue entry was removed and no competing installer started.
+- ESET Server Security 13.0.12007.0 remains; Management Agent is now 13.4.1028.0, installed November 24. WatchGuard Agent 1.25.14.0000 / EDR Core 8.00.26.0012 remain. No PluginLauncher crash returned in the bounded query since October 22; cloud health/successful scheduled execution remain unverified.
+- Primary/NAS4 copy tasks succeeded November 28, replication November 27. WinRM remains Stopped/Disabled and custom remote-admin firewall scopes retain the two trusted sources.
 - September 5 cleanup ended with a terminated task result; reclaimed space is unverified. The stopped task and profile were removed on September 13.
 
 ## Safety Rules

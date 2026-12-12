@@ -2,7 +2,7 @@
 
 Runbooks for the on-prem VMware host `ESX-C`.
 
-Last updated: 2026-10-31
+Last updated: 2026-12-12
 
 ## Current VM Inventory
 
@@ -11,84 +11,92 @@ Known Windows VMs currently assigned to ESX-C:
 | VM | Folder | Expected access alias | Notes |
 | --- | --- | --- | --- |
 | `BDC` | [bdc](bdc/README.md) | `win-bdc`, `winad-bdc` | Verified backup domain controller and DNS server for `format.lu`; domain-critical. |
-| `Kuhnle` | [kuhnle](kuhnle/README.md) | `win-kuhnle`, `winad-kuhnle` | Production `format.lu` member running `SQLBase_SERVER1`; both SSH aliases, domain lookup and trust pass on October 31. |
+| `Kuhnle` | [kuhnle](kuhnle/README.md) | `win-kuhnle`, `winad-kuhnle` | Production `format.lu` member running `SQLBase_SERVER1`; both access paths and domain lookup work on November 29. |
 | `LMR` | [lmr](lmr/README.md) | `win-lmr`, `winad-lmr` | Production `format.lu` member server hosting `IMOSSQL2019` and `MySQL_CSF2_Master`. |
 
 ## Latest Maintenance Status
 
-Window closed by the operator on October 31. The operator reports all servers
-shut down and an HPE firmware update underway on the host; within this thread,
-that report covers BDC, Kuhnle and LMR. Shutdown completion/power state,
-firmware versions and update success were not independently verified. No
-further guest/host action was sent. The findings below are the last online
-observations, not current powered-on health. Post-start verification is pending,
-with LMR's unresolved domain-channel result the first guest follow-up.
+### December 12, 2026
 
-October 31 inspection around 14:36-14:41 CET found all three guests reachable,
-with core role/security services running and healthy mounted data volumes.
-All run Windows build 20348.5761; KB5126654, KB5126655 and KB5127687 report
-installation on October 17. Successful fresh scans offered zero non-hidden
-software updates. CBS/WU reboot flags are clear, so no installation or reboot
-was needed. Initial inspection made no cleanup, policy, access, or security-agent
-change; the separately authorized LMR archive/cleanup is recorded below.
-LMR's initially present servicing processes showed no CPU activity in a
-five-second sample and had exited by the final 14:41 check. No FormatOps tasks
-were present. ESX-C host SSH remains refused; inventory, host jobs and iLO
-firmware state were not verified.
+All three guests are online after December 11 restarts, on build 20348.6019
+with KB5134643, KB5143584 and KB5137287 recorded as installed. Fresh Windows
+Update scans found zero applicable non-hidden software updates. CBS/WU restart
+flags were clear on all three. No install or reboot was needed for this round.
 
-| VM | Updates And Restart | Health And Follow-Up |
+| VM | Current Findings |
+| --- | --- |
+| BDC | Both SSH aliases and five focused DC checks pass, as do all five PDC inbound replication contexts. C: 59.92 GiB free. Broad SSH remains enabled. |
+| Kuhnle | SQLBase and both SSH aliases work. C: 16.25 GiB free. WatchGuard's third-party uninstall task logs ESET removal activity aligned with MSI error 5004. ESET remains running. |
+| LMR | SQL/MySQL and both SSH aliases work. C: 20.74 GiB free. The October archive remains absent from its recorded location and certificate warnings persist. |
+
+Domain account lookup and secure-channel tests pass on both members. Disks,
+mounted volumes and the 11/10/11 sampled VSS writers are healthy. Domain time
+is synchronized. WinRM is Stopped/Disabled. The guest preflight found
+18/66/1 non-empty pending rename strings in BDC/Kuhnle/LMR order.
+
+Veeam task logs show successful primary backups for all three on December 12
+and successful replication tasks on December 11. The latest verifiable NAS4
+copy for all three is November 28. No newer copy completion was found in the
+checked copy logs. Repository E: had 15.09% free. Fresh NAS4 coverage and
+restore usability remain unverified.
+
+ESX-C SSH refused the connection. Firmware and hypervisor inventory remain
+unverified. The detailed findings are in the VM logs.
+
+### November 29, 2026
+
+November 29, 2026, 18:08-18:11 CET: all three guests are online, build
+20348.5870, with last boots November 15 around 14:20. Fresh Windows Update
+scans succeeded with zero applicable non-hidden software updates. KB5131089
+and KB5131090 still report November 14 installation. CBS/WU reboot flags
+are clear. No update, reboot, cleanup, trust/security/access change or
+backup operation was initiated this round. Existing November 15 notes are
+preserved in the per-VM logs.
+
+| VM | Last Boot (CET) | Current Health And Follow-Up |
 | --- | --- | --- |
-| Kuhnle | Zero offered; CBS/WU clear. Boot October 19 17:36:57. | SQLBase, both aliases, lookup, trust and disks pass. Nineteen rename strings. Last returned HealthCheck crash October 21, followed by agent/plugin updates; execution success is not established by absent crashes. October 30 temporary-profile errors need review. C: 20.23 GiB free. |
-| LMR | Zero offered; component cleanup exit 0, CBS/WU clear. Boot October 17 02:23:52 unchanged. | Nine old SQL backups archived/verified to D:. C: now about 32.7 GiB free (27.4%). SQL/MySQL, both aliases and lookup pass, but final secure-channel checks fail/1311 despite initial success. Eight rename strings and certificate warnings remain. |
-| BDC | Zero offered; CBS/WU clear. Boot October 26 11:14:06. | Focused DC tests, SYSVOL/NETLOGON and all five inbound replication contexts pass. Two Edge rename strings; both aliases work. C: 63.35 GiB free. Historical Netlogon/SSH events require context; broad SSH rule remains enabled. |
+| BDC | November 15 14:20:43 | Both SSH aliases, five focused DC tests, SYSVOL/NETLOGON and all five inbound replication contexts pass. C: 63.41 GiB free. Thirty-four non-empty rename strings; initial servicing processes idle in a five-second sample. Broad SSH rule remains enabled. |
+| Kuhnle | November 15 14:20:50 | SQLBase, local/domain SSH, SID lookup and machine-channel test pass. C: 19.89 GiB free. Repeated password-blocked ESET removal attempts persist; 1,542 non-empty rename strings, including 1,536 ESET entries. |
+| LMR | November 15 14:20:49 | SQL/MySQL, both SSH aliases, SID lookup and machine-channel test pass. C: 25.77 GiB free. Thirty-five non-empty rename strings. Certificate warnings persist; October archive still absent from its recorded path. |
 
-`EnableAuthEpResolution=1` remains configured on all three. Kuhnle's domain
-lookup and SSH work again after a later boot, whose sequence this task did not
-observe. This supersedes the October 10 access-failure status but does not
-establish a durable correction of the earlier RPC/NTLM policy conflict.
-Retain the [September domain-policy audit](../kerberos-ntlm-gpo-audit-2026-09-13.md)
-as the baseline for a scoped policy correction. No new domain-policy audit
-or change was performed. ADMIN's absence was last verified October 10.
+Domain access now works on both members, unlike November 15. The intervening
+startup/recovery sequence was not observed and no durable RPC/NTLM policy
+correction is established. EnableAuthEpResolution remains 1 on all three.
+Consult the [existing policy audit](../kerberos-ntlm-gpo-audit-2026-09-13.md)
+before proposing any configuration change. WinRM remains Stopped/Disabled.
+Member broad SSH rules remain disabled and custom 22/5985 rules retain the
+two trusted sources; BDC still has broad Allow-Any SSH. Both BDC aliases
+authenticate as a single domain administrator, not independent local recovery.
 
-WinRM is still Stopped/Disabled on all three; the target model below is not
-the current configuration. Kuhnle/LMR explicit SSH and WinRM rules retain the
-two trusted sources. BDC still has an enabled SSH Allow-Any rule alongside
-its scoped rule. Both BDC aliases authenticate as the domain administrator,
-not as independently verified local break-glass identities. No access policy
-was changed.
+Mounted volumes and disks are Healthy/Online. VSS writers (11/10/11) are
+Stable/No error; all three use PDC time with leap 0, stratum 5. Existing
+rename queues were not edited and are not Windows Update/CBS restart flags.
+BDC's TiWorker/TrustedInstaller and Kuhnle's MSI worker were already present;
+sampled CPU usage was zero, and no competing installer was started.
 
-All 11/10/11 sampled VSS writers on BDC/Kuhnle/LMR are Stable/No error. All
-three use PDC time, leap indicator 0, stratum 5. Remaining rename strings
-belong to updater/temporary-file queues; leave them intact. They are not counts
-of rename pairs and do not by themselves mandate a restart.
+Kuhnle's dedicated seven-day query returned 252 ESET MSI error 5004 events,
+all requesting an uninstall password. ESET and sampled Panda services run.
+Its 1,536 ESET rename entries contain 1,025 distinct path strings; none of
+the source paths currently exists, and ekrn.exe is not queued. This does
+not authorize queue deletion or protection removal. Identify the initiating
+management task and intended protection policy before remediation. No
+PluginLauncher event 1000 returned in the bounded post-October 21 query.
 
-Read-only Veeam log checks confirm successful per-VM primary, NAS4 copy and
-replication tasks for all three. Overall payloads completed October 30 23:02:44,
-October 31 00:30:08 and October 30 16:48:56 respectively, each 10 successful,
-zero failed. SMTP relay rejection 5.7.54 remains; the primary session already
-reported Warning before mail delivery, so do not attribute every warning solely
-to email. Veeam's E: repository has 2323.87 GiB free (8.11%): capacity follow-up
-belongs in the separate Veeam maintenance thread; no backup data was touched.
-Native session/restore-point enumeration failed its SSL connection after using
-the installed PowerShell 7 runtime. Evidence therefore comes from existing
-logs, not a restore test or native restore-point validation. Guest application
-transactions and VMware job state were not independently tested. Only sanitized
-findings are stored here.
+Fresh Veeam task-log evidence shows primary and NAS4 copy Success for all
+three on November 28, superseding November 14's interrupted-task status.
+Replication tasks succeeded November 27. This confirms logged task recovery,
+not a restore test or native recovery-point audit. Veeam E: is Healthy at
+9.95% free; capacity follow-up stays in its separate thread. Only an
+infrastructure-rescan manager was observed; no Veeam job or setting changed.
 
-LMR disk follow-up identified IMOS as the main consumer (initially 65.10 GiB
-logical), including 37.20 GiB of order data. User then approved archiving old
-SQL backups and component cleanup. Nine backups dated before October 1,
-16.7378 GiB logical, were copied/hash-verified to
-D:\FormatOps\Archives\SQLBackups\2026-10-31 before exact source removal;
-the October 21 IMOS backup remains on C:. DISM cleanup completed at 15:18:04,
-exit 0, without ResetBase or restart. Post-analysis reports 7.73 GB actual
-component store, zero reclaimable packages, cleanup recommended No. C: free
-space rose from 13.32 to about 32.7 GiB; D: has 877.64 GiB free. Final role
-services and VSS pass, but secure-channel tests now return False/1311 while
-both SSH paths, domain lookup, DNS and controller TCP probes work. Cause and
-relationship to servicing are unproven; no trust/policy repair was made.
-See [LMR's disk investigation](lmr/maintenance-log.md#2026-10-31---read-only-c-drive-usage-investigation)
-for scope, measured sizes and limitations.
+LMR's October 31 archive/manifest remains absent at its recorded D: path;
+the previous broader search is November 15 evidence, not a new full-drive
+scan. The October 21 IMOS backup remains on C: and a second, November 16
+backup is now present. Custody/history of the missing archive remains open.
+Three expired personal certificates still warn; active RDP certificate is
+valid through February 3, 2027. No seven-day NTFS 134 recurrence returned.
+Direct ESX-C host SSH was refused; host inventory, firmware outcome and
+application transactions were not verified. Only sanitized findings saved.
 
 ## Safety Rules
 

@@ -1298,3 +1298,99 @@ Backup evidence and outcome:
   restart/rename markers. No further guest work is underway during host servicing.
 - Commit/push scope is the seven ESX-C README/log files only; unrelated
   cloud/ESX-D/ESX-E changes belong to their own maintenance threads.
+
+## 2026-11-15 - Windows Update And Health Inspection
+
+- Initial pre-authentication SSH probes timed out while the Mac used its
+  default route. After the existing Format VPN connected, the on-prem route
+  through 192.168.113.1/utun4 and authenticated access worked.
+- BDC is online, boot November 14 01:24:15 CET, build 20348.5870. KB5131089
+  and KB5131090 report November 14 installation. Scan at 09:24:18 succeeded
+  (ResultCode 2), zero applicable non-hidden software updates.
+- CBS and WU reboot flags are clear; no checked cleanup/servicing workers or
+  FormatOps tasks at preflight. Sixteen non-empty pending rename strings
+  include fax/print DLLs, not sixteen proven file operations. Queue untouched.
+- DNS, NTDS, DFSR, Netlogon, SSH, time, VMware Tools and ESET services run.
+  SYSVOL/NETLOGON present; all five focused dcdiag tests pass. Inbound
+  replication from PDC: five contexts, zero failures, last successes
+  08:54:39-09:24:16. PDC time sync 09:10:22, leap 0, stratum 6. Eleven VSS
+  writers Stable/No error; C: Healthy, 63.95 of 89.40 GiB free.
+- Both aliases authenticate as the same domain administrator. Broad SSH
+  Allow-Any remains enabled; WinRM Stopped/Disabled. RPC endpoint
+  authentication 1 and incoming NTLM restriction 2. No policy changes.
+- Seven-day bounded logs include shutdown/startup VSS 13/8193, SCM 7031,
+  DNS 1014, Netlogon 5719/3096, and one KDC 14 on November 11. Latest
+  shutdown events 1074/6006 at November 14 01:23:37/57; no 41/6008 in the
+  bounded sample. Role/VSS checks now pass; historical warnings remain.
+- Veeam task logs: primary failed November 14 01:23:14 (last success
+  November 13 05:23:07); NAS4 copy failed November 14 01:32:43 (last success
+  November 13 09:24:37). Replication succeeded November 13 16:53:42.
+  Latest primary and copy jobs each 8 successful/2
+  failed; overall replication Warning, 10 successful/0 failed. Primary
+  failure overlaps the restart window; cause unconfirmed. Veeam repository
+  9.67% free; no jobs started, changed or restore-tested.
+- No patch, reboot, cleanup, replication, AD/DNS or access change performed.
+  ESX-C host SSH refused; firmware/host health not independently verified.
+  Prioritize renewed backup coverage and keep sanitized evidence only.
+
+## 2026-11-29 - Maintenance And Update Inspection
+
+- Started with git status; preserved November 15 ESX-C notes and unrelated
+  ESX-D/ESX-E/Wazuh changes. VPN route through 192.168.113.1/utun6 works.
+  Read-only guest checks approximately 18:08-18:11 CET.
+- BDC boot November 15 14:20:43, build 20348.5870. KB5131089 and KB5131090
+  report November 14 installation. Scan at 18:09:30 succeeded (ResultCode 2),
+  zero applicable non-hidden software updates. No patch or reboot performed.
+- CBS/WU flags false. Existing TiWorker/TrustedInstaller started 18:08:33,
+  before this preflight. Five-second CPU sample at 18:11:04: zero for both;
+  CBS last modified 18:09:31. No competing installer/cleanup launched and
+  no FormatOps tasks found. Thirty-four non-empty rename strings: ESET 26,
+  Edge 5, Windows temporary/installer 1, other 2. Queue left intact.
+- DNS, NTDS, DFSR, Netlogon, SSH, time, VMware Tools and ESET services
+  Running/Automatic. SYSVOL/NETLOGON present. Connectivity, Advertising,
+  SysVolCheck, NetLogons and Services dcdiag tests pass; five PDC inbound
+  replication contexts show zero failures, latest successes 17:51:31-18:09:04.
+- C: Healthy, 63.41/89.40 GiB free/total; disk Online/Healthy. Eleven VSS
+  writers Stable/No error. Time uses PDC, leap 0, stratum 5, last sync
+  17:53:26. Seven-day capped event review returned only DCOM 10016 x2 in
+  System and no Application warning/error. This is a bounded summary.
+- Both SSH aliases authenticate as FORMAT\Administrateur, not independent
+  local recovery accounts. WinRM Stopped/Disabled. RPC endpoint auth 1 and
+  incoming NTLM restriction 2; broad SSH Allow-Any still enabled alongside
+  the trusted-source rules. No policy, access or time settings changed.
+- Veeam logs now show BDC primary Success November 28 01:23:11, NAS4 copy
+  Success 02:24:03 and replication Success November 27 16:54:11. These
+  supersede November 14 failed-task status, not a restore/recoverability test.
+  Repository Healthy, 9.95% free; only infrastructure-rescan manager sampled.
+  No job, retention, repository or other-host maintenance action performed.
+- ESX-C direct SSH refused connection; host inventory, firmware and VMware
+  jobs unverified. No cleanup, reboot, AD/DNS/replication or security change.
+
+## 2026-12-12 - Maintenance And Update Inspection
+
+- December 12 inspection at 08:40 CET. Boot December 11 18:50:12,
+  Windows build 20348.6019. KB5134643, KB5143584 and KB5137287 report
+  installation December 11. Windows Update search succeeded (result 2)
+  at 08:40:38 with zero applicable non-hidden software updates.
+- CBS and Windows Update restart flags were clear. TiWorker and
+  TrustedInstaller were present at preflight. Eighteen non-empty pending
+  rename strings, none matching ESET. No FormatOps task was found.
+- Both SSH aliases work as the same domain administrator. AD, DNS, DFSR,
+  Netlogon, SSH, VMware Tools and ESET services are running. Connectivity,
+  Advertising, SysVolCheck, NetLogons and Services passed. All five inbound
+  PDC replication contexts reported zero failures with latest successes
+  between 07:50:33 and 08:40:22.
+- C: Healthy with 59.92/89.40 GiB free/total. Eleven VSS writers stable.
+  PDC time synchronized with leap 0, stratum 5, last sync 08:32:22.
+  Twenty-nine SMB files were open and no type-10 sessions were sampled.
+  WinRM remains Stopped/Disabled and broad SSH remains enabled alongside
+  scoped rules. RPC endpoint authentication remains 1.
+- Bounded seven-day review included December 11 shutdown VSS 13/8193
+  and SCM 7031/7043, and one December 10 Netlogon 5805. Current DC and
+  VSS checks pass.
+- Veeam task logs show primary Success December 12 05:12:59 and
+  replication Success December 11 17:23:02. Latest verifiable NAS4
+  task Success is November 28 02:24:03. Later NAS4 coverage and restore
+  usability were not verified.
+- No install, reboot, cleanup, replication or configuration change.
+  Direct ESX-C SSH refused, leaving firmware and inventory unverified.

@@ -2,7 +2,7 @@
 
 Starter runbook for the `LMR` VM on ESX-C.
 
-Last updated: 2026-10-31
+Last updated: 2026-12-12
 
 ## Known State
 
@@ -12,16 +12,15 @@ Last updated: 2026-10-31
 - Expected local break-glass SSH alias: `win-lmr`
 - Expected domain-admin SSH alias: `winad-lmr`
 - Expected SSH identity: `~/.ssh/windows-admin_ed25519`
-- Role: production format.lu member server hosting IMOSSQL2019 and MySQL_CSF2_Master. Both database services were Running/Automatic on October 31.
+- Role: production format.lu member server hosting IMOSSQL2019 and MySQL_CSF2_Master.
 - Verified live state: confirmed domain-joined Windows member server on 2026-04-18.
-- Current maintenance: see [maintenance log](maintenance-log.md), October 31 entry.
-- Window closure: operator reports LMR shut down on October 31 for HPE host firmware work, now in progress. Power state and firmware outcome were not independently verified; the following results precede shutdown. After startup, prioritize the unresolved domain-channel result, then SQL/MySQL, archived backup availability, disks and restart markers.
-- Initial October 31 inspection at 14:36-14:41: boot October 17 02:23:52, build 20348.5761. Fresh scan succeeded with zero offered updates; CBS/WU flags clear. Eight non-empty rename strings remain (Edge and temporary files). SQL/MySQL, both SSH aliases, trust, account lookup, disks and PDC time sync passed at that point. Initially present TiWorker/TrustedInstaller were idle in a five-second sample and absent by 14:41; no FormatOps tasks were present. Later domain-check results below supersede the initial trust status.
-- October 31 authorized storage work completed: nine SQL .bak files dated before October 1 (16.7378 GiB logical) were copied to D:\FormatOps\Archives\SQLBackups\2026-10-31, hash-verified, then removed from their exact C: locations. Protected manifest.json retains original paths and hashes on LMR only. The October 21 2.639 GiB IMOS backup remains on C:. No live database or order files were moved. C: now has about 32.7 GiB free (27.4%), up from 13.32 GiB; D: has about 877.64 GiB free.
-- Windows StartComponentCleanup completed at 15:18:04 with exit 0, NoRestart and no ResetBase. Post-analysis reports actual component store 7.73 GB (previously 10.01 GB), zero reclaimable packages, cleanup recommended No. CBS/WU restart flags remain false; eight existing application rename strings remain. SQL/MySQL, SSH, Netlogon, time and ESET services are Running; all 11 VSS writers Stable/No error. No reboot was performed.
-- Final domain checks at 15:18-15:19 differ from the initial successful check: generic and PDC/BDC-targeted secure-channel tests return False in both local and domain SSH contexts, and nltest channel query returns 1311. Both SSH aliases and domain SID lookup still work; DNS and TCP 88/135/389/445 to both controllers pass. No new Netlogon event returned since 15:01. This is an unresolved partial domain-authentication finding, not proof of a machine-password mismatch or a demonstrated cleanup side effect. No trust reset, policy edit or service restart was attempted.
-- Initial disk scan measured IMOS at 65.10 GiB, including 37.20 GiB of order data and 14.38 GiB in Library\DB. After the approved backup archive, Library\DB measures 5.685 GiB. The remaining IMOS order/library assets and Factory\DELETED contents require application-specific retention/dependency review before any further move or deletion. Recycle Bin, shadow storage and page file were not changed.
-- Other follow-up: three expired personal-store certificates still warn, while the active RDP certificate is valid through February 3, 2027. Two October 26 SQL SSPI handshake errors remain historical findings. WinRM remains Stopped/Disabled. No patch, certificate or policy change was performed this round; exact private backup filenames/profile paths were excluded from the repo.
+- Current maintenance: see [December 12 inspection](maintenance-log.md#2026-12-12---maintenance-and-update-inspection). SQL/MySQL and both SSH aliases work. C: 20.74 GiB free. The October archive remains absent from its recorded location and certificate warnings persist.
+- November 29 baseline follows. See the December 12 log for current servicing, backup and event findings.
+- Boot November 15 14:20:49 CET, build 20348.5870. Fresh scan offered zero updates; CBS/WU flags clear. SQL/MySQL are Running/Automatic. C: 25.77/119.40 GiB free/total; D: 894.08/1023.99 GiB, both Healthy/Online.
+- Local/domain SSH, domain SID lookup and secure-channel test now pass, superseding November 15's failed domain SSH. Recovery sequence was not observed; RPC endpoint authentication remains 1 and no permanent policy correction was tested. WinRM remains Stopped/Disabled.
+- Thirty-five non-empty rename strings: ESET 26, Edge 5, temporary 1, TeamViewer 1, other 2. No installer processes or FormatOps tasks at preflight; queues left intact.
+- October 31 archive and manifest remain absent at their recorded D: path. The October 21 IMOS .bak is retained and a second .bak modified November 16 is present on C:. Archive custody and historical recovery coverage remain unknown; no new full-drive search or restore was performed.
+- Primary and NAS4 copy tasks succeeded November 28, replication November 27, superseding November 14 backup-task failures. Eleven VSS writers Stable/No error; no NTFS 134 in the bounded seven-day query. Three expired personal certificates still warn; active RDP certificate valid through February 3, 2027. No cleanup, move, policy or certificate change this round.
 - September 5 cleanup ended with a terminated task result; reclaimed space is unverified. The stopped task and profile were removed on September 13.
 
 ## Safety Rules

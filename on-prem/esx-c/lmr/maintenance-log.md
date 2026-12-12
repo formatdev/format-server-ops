@@ -1437,3 +1437,121 @@ Separate final domain-authentication finding:
 - User requested commit/push of today's work. Include only the seven ESX-C
   README/log files; keep the private archive manifest, exact backup/profile
   paths and hashes on LMR, and preserve unrelated worktree changes.
+
+## 2026-11-15 - Windows Update And Health Inspection
+
+- VPN route restored after initial pre-authentication timeouts. LMR boot
+  November 14 01:25:18 CET, build 20348.5870. KB5131089 and KB5131090 report
+  November 14 installation. Scan at 09:24:48 succeeded (ResultCode 2), zero
+  applicable non-hidden software updates. CBS/WU flags clear; no checked
+  servicing/cleanup processes or FormatOps tasks at preflight. Twenty
+  non-empty rename strings include fax/print DLLs; queue left intact.
+- SQL/MySQL, SSH, Netlogon, VMware Tools, Windows Time and ESET services run.
+  Both disks Online/Healthy. C: 28.91/119.40 GiB free/total; D:
+  894.22/1023.99 GiB, both Healthy. Eleven VSS writers Stable/No error.
+  Time uses BDC, leap 0, stratum 7, last sync 09:11:06. One SMB file open;
+  no type-10 logon record at preflight. No application transaction tested.
+- October 31 secure-channel False/1311 is not reproducible: generic and both
+  DC-targeted checks now pass and Netlogon returns BDC/status 0. However,
+  winad-lmr is denied and domain SID lookup now reports a trust-related
+  error, the reverse split from last time. Local win-lmr works. Bounded
+  SSH events label the domain attempt invalid user. RPC endpoint
+  authentication remains 1, incoming NTLM restriction 2. No trust repair,
+  password reset or policy change; keep working local access.
+- WinRM Stopped/Disabled; checked custom rules retain the two trusted admin
+  sources and broad SSH rule is disabled. No SSH/WinRM/firewall change.
+- C: still contains the October 21 IMOS .bak (2,833,868,288 bytes), and the
+  two known application backup directories contain no pre-October .bak.
+  The October 31 archive folder, manifest and D:\FormatOps parents are
+  absent. Read-only D: metadata scan covered 138,182 accessible files with
+  no reported access errors and found no matching dated manifest. A rename,
+  relocation outside the checked paths, deletion or other cause was not
+  established. Confirm custody and check historical LMR backup coverage
+  before planning recovery. No files or Veeam settings were changed.
+- Fifteen NTFS 134 transaction-resource-manager recovery warnings share
+  November 14 01:15:45, before current boot; none returned since that boot.
+  Healthy disk status is a separate observation. Other bounded groups include
+  auto-enrollment 64 x63, MySQL 100 x15, startup Kerberos 9, Netlogon 5719,
+  VSS 13/8193, and TPM-WMI 1803 x14. Three expired personal-store certs
+  remain; current RDP certificate expires February 3, 2027 at 19:44:01.
+  Planned stop/start recorded; no 41/6008 in the bounded power sample.
+- Veeam task logs: primary failed November 14 01:24:33 (last success
+  November 13 05:22:36); NAS4 copy failed November 14 01:32:43 (last success
+  November 13 09:35:21); replication succeeded November 13 16:12:50.
+  Primary failure overlaps the restart window; cause not isolated. No
+  restore test or native restore-point coverage validation was done.
+- No updates installed, reboot, cleanup, restore, service restart, data or
+  configuration change. ESX-C host SSH refused; firmware verification
+  remains outside these guest results. Only sanitized summaries retained.
+
+## 2026-11-29 - Maintenance And Update Inspection
+
+- Read-only checks approximately 18:08-18:11 CET using working VPN. Preserved
+  November 15 records and unrelated changes. Boot November 15 14:20:49,
+  build 20348.5870. Scan at 18:09:07 succeeded, ResultCode 2, zero applicable
+  non-hidden software updates; KB5131089/KB5131090 installed November 14.
+  CBS/WU flags false; no checked installer processes or FormatOps tasks.
+- SQL/MySQL, SSH, Netlogon, time, VMware Tools and ESET services
+  Running/Automatic. C: Healthy, 25.77/119.40 GiB free/total (28.91 GiB
+  free November 15); D: 894.08/1023.99 GiB. Both disks Online/Healthy.
+  Eleven VSS writers Stable/No error. PDC time, leap 0, stratum 5,
+  sync 18:01:55. Ten SMB files open; no type-10 logon records sampled.
+- Both SSH aliases, domain SID lookup and secure-channel test now pass.
+  This supersedes November 15's failed domain access; recovery sequence and
+  persistence across another restart are unknown. RPC endpoint auth 1,
+  incoming NTLM restriction 2. No trust repair, policy change, GPO refresh,
+  password reset or rejoin. WinRM remains Stopped/Disabled; broad SSH rule
+  disabled, custom 22/5985 scopes retain the two trusted admin addresses.
+- Thirty-five non-empty rename strings: ESET 26, Edge 5, temporary 1,
+  TeamViewer 1, other 2. Queue untouched. These are strings, not a count of
+  distinct rename pairs; CBS/WU flags remain separate and clear.
+- The October 31 archive folder/manifest remain absent at the documented
+  D: path. Did not repeat the November 15 full accessible-drive search.
+  Original October 21 .bak remains on C:, 2,833,868,288 bytes. A second
+  .bak last modified November 16 is present, 2,780,259,840 bytes. This
+  current inventory does not prove where the October archive went or
+  establish historical restore coverage. No files moved, deleted or restored.
+- Three expired personal-store certificates remain; active RDP certificate
+  valid through February 3, 2027 at 19:44:01. Seven-day bounded warning/error
+  groups: certificate auto-enrollment 64 x63, TPM-WMI 1803 x14, DCOM
+  10016 x2, DNS 1014 x1 and MySQL 100 x1. No NTFS 134 recurrence returned.
+  No certificate, filesystem, database or security changes performed.
+- Veeam logs show primary Success November 28 01:18:51, NAS4 copy Success
+  November 28 02:27:42 and replication Success November 27 16:12:23.
+  This supersedes November 14 task failures, not proof of historical archive
+  inclusion or tested restoration. Repository capacity remains a separate
+  Veeam-thread follow-up (9.95% free). No backup job/configuration action.
+- Routine update/access/service inspection complete. No Windows install or
+  servicing reboot required; no cleanup performed and no data or
+  access-policy changes made. ESX-C host SSH refused; firmware and host
+  inventory unverified. Application transactions were not tested.
+
+## 2026-12-12 - Maintenance And Update Inspection
+
+- December 12 inspection at 08:40-08:42 CET. Boot December 11 18:45:42,
+  build 20348.6019. KB5134643, KB5143584 and KB5137287 report installation
+  December 11. Windows Update search succeeded (result 2) at 08:41:04
+  with zero applicable non-hidden software updates. CBS/WU flags clear.
+  TiWorker/TrustedInstaller present. One non-empty pending rename string,
+  with no ESET match. No FormatOps task was found.
+- SQL/MySQL, SSH, VMware Tools, time, Netlogon and ESET services are
+  running. Both SSH aliases, SID lookup and secure-channel test pass
+  after the reboot. WinRM Stopped/Disabled, broad SSH disabled and custom
+  scopes retain the two trusted sources. RPC endpoint auth remains 1.
+- Disks/volumes Healthy. C: 20.74/119.40 GiB free/total, down from
+  25.77 GiB November 29. D: 893.90/1023.99 GiB free/total. Eleven
+  VSS writers stable. BDC time leap 0, stratum 6, last sync 08:37:50.
+  One SMB file was open. No type-10 logons sampled.
+- October archive and manifest remain absent at the documented D: path.
+  The October 21 and November 16 IMOS .bak files remain on C: at their
+  previously checked sizes. Archive custody and historical recovery
+  coverage remain unresolved.
+- Three expired personal-store certificates remain. RDP certificate
+  expires February 3, 2027 at 19:44:01. Bounded seven-day review returned
+  auto-enrollment 64 x69 and MySQL 100 x14, with latest MySQL warning
+  December 11 18:45:56. MySQL is currently running. Application
+  transactions and restore usability were not tested.
+- Veeam primary task Success December 12 05:12:27 and replication
+  Success December 11 16:44:01. Last verifiable NAS4 task Success is
+  November 28 02:27:42. Later NAS4 coverage is unverified.
+- No install, reboot, cleanup, restore, certificate or policy change.

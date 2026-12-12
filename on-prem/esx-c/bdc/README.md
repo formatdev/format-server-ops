@@ -2,22 +2,24 @@
 
 Starter runbook for the `BDC` VM on ESX-C.
 
-Last updated: 2026-10-31
+Last updated: 2026-12-12
 
 ## Known State
 
 - VM name in vCenter: `BDC`
 - Expected Windows hostname: `BDC`
 - Expected IP from local SSH config: `192.168.1.4`
-- Existing alternate SSH alias: `win-bdc`; October 31 session identity is `FORMAT\Administrateur`, not a separately verified local break-glass account.
+- Existing alternate SSH alias: `win-bdc`; November 29 session identity is `FORMAT\Administrateur`, not a separately verified local break-glass account.
 - Expected domain-admin SSH alias: `winad-bdc`
 - Expected SSH identity: `~/.ssh/windows-admin_ed25519`
 - Role: confirmed backup domain controller and DNS server for `format.lu`; domain-critical.
 - Verified live state: confirmed backup domain controller for `format.lu` on 2026-04-18.
-- Current maintenance: see [maintenance log](maintenance-log.md), October 31 entry.
-- Window closure: operator reports BDC shut down on October 31 for HPE host firmware work, now in progress. Power state and firmware outcome were not independently verified; the following health results precede shutdown. Post-start DC/access/time/replication checks remain pending.
-- October 31 status: boot October 26 11:14:06, build 20348.5761. Fresh scan succeeded with zero offered updates; CBS/WU flags clear. Two non-empty Edge rename strings remain. Focused DC tests, SYSVOL/NETLOGON and all five inbound replication contexts pass; both SSH aliases work, time sync uses PDC, and C: has 63.35 GiB free.
-- No checked cleanup/installer processes or FormatOps tasks were present. WinRM remains Stopped/Disabled; broad SSH Allow-Any remains enabled alongside the trusted-source rule. Historical Netlogon errors, an SSH termination before the October 26 boot, and printer-policy warnings are documented in the log. No patch or Windows servicing restart was required. No cleanup or policy change was performed.
+- Current maintenance: see [December 12 inspection](maintenance-log.md#2026-12-12---maintenance-and-update-inspection). Both SSH aliases and five focused DC checks pass, as do all five PDC inbound replication contexts. C: 59.92 GiB free. Broad SSH remains enabled.
+- November 29 baseline follows. See the December 12 log for current servicing, backup and event findings.
+- Boot November 15 14:20:43 CET, build 20348.5870. Fresh scan offered zero updates; KB5131089/KB5131090 remain installed November 14. CBS/WU flags clear. C: 63.41/89.40 GiB free/total; disk and volume Healthy.
+- Both aliases work as the same domain administrator. Five focused DC tests, SYSVOL/NETLOGON and all five inbound replication contexts pass. PDC time and 11 VSS writers healthy.
+- Thirty-four non-empty rename strings: Edge 5, ESET 26, temporary 1, other 2. TiWorker/TrustedInstaller already present at preflight; sampled CPU idle. No installer, reboot, queue edit or policy change performed. WinRM Stopped/Disabled; broad SSH rule remains enabled alongside scoped rules.
+- Primary and NAS4 copy tasks succeeded November 28; replication November 27, superseding November 14 backup-task failures. This is log evidence, not a restore test. ESX-C host/firmware state remains unverified.
 - September 5 cleanup ended with a terminated task result; reclaimed space is unverified. The stopped task and profile were removed on September 13.
 
 ## Safety Rules

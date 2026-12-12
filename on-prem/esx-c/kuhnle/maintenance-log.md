@@ -1628,3 +1628,127 @@ Backup evidence and outcome:
   successful scheduled HealthCheck execution remain open items.
 - No further guest work is underway during host servicing. Only the scoped
   ESX-C documentation is included in this thread's requested commit/push.
+
+## 2026-11-15 - Windows Update And Health Inspection
+
+- VPN route restored after initial pre-authentication timeouts. KUHNLE boot
+  November 14 01:25:36 CET, build 20348.5870. KB5131089 and KB5131090 report
+  November 14 installation. Scan at 09:24:30 succeeded, ResultCode 2, zero
+  applicable non-hidden software updates. CBS/WU restart flags clear and
+  no checked servicing/cleanup processes or FormatOps tasks at preflight.
+- SQLBase, SSH, Netlogon, VMware Tools, time, ESET and all four sampled
+  Panda services Running/Automatic. C: 19.84/49.37 GiB free/total; D:
+  33.71/49.98 GiB, both Healthy. Ten VSS writers Stable/No error. BDC time
+  source, leap 0, stratum 7, last successful sync 09:11:23.
+- Local win-kuhnle works. winad-kuhnle returns Permission denied and the SSH
+  event sample identifies invalid user; domain SID translation returns a
+  trust-relationship error. Generic and targeted PDC/BDC secure-channel
+  tests pass; Netlogon returns BDC/status 0. This recurs after October 31
+  success, without establishing a machine-password mismatch. RPC endpoint
+  authentication remains 1; incoming NTLM restriction remains 0. Keep local
+  access; no repair, GPO refresh, password reset or rejoin was attempted.
+- WinRM remains Stopped/Disabled. Checked custom 22/5985 rules retain the
+  two trusted sources; broad SSH rule is disabled. No access changes.
+- Ninety-six non-empty ESET-related rename strings (192 registry slots,
+  including empty slots) remain. CBS/WU flags are clear; do not clear the
+  queue or infer a servicing reboot solely from these entries.
+- Seven-day MSI sample returned 32 ESET Server Security 10005 events (November
+  14 13:06:41-November 15 09:06:41), error 5004 requesting a valid uninstall
+  password. ESET Server Security 13.0.12007.0 and management agent 13.3.1192.0
+  remain registered and services run. Initiator and intent are not established.
+  Review the endpoint management jobs; no uninstall, retry or bypass attempted.
+- WatchGuard Agent 1.25.14.0000 / MSI 2.31.00, EDR Core 8.00.26.0012 / MSI
+  13.01.15 and HealthCheck.dll 1.25.15.0 still observed. No PluginLauncher
+  event 1000 returned in the bounded post-October 21 sample. Successful daily
+  execution, cloud health and coexistence settings remain unverified.
+- Bounded seven-day logs also include TPM-WMI 1803 x14, startup Kerberos 9,
+  Netlogon 5719, time/DNS, SCM 7000/7038, and two SPBaseMgrService 13.
+  Planned restart EventLog stop/start recorded; no 41/6008 in the sample.
+  SQLBase service remains up; application transactions were not tested.
+- Veeam task logs show primary Success November 14 00:15:35, NAS4 copy
+  Success November 14 02:17:44 and replication Success November 13
+  16:12:52. Other VMs account for the latest overall primary/copy Failures.
+  No native restore point or restore test verified; no backup job changed.
+- No updates installed, reboot, cleanup, security or policy change. No
+  hypervisor inventory/firmware verification; direct ESX-C SSH refused.
+
+## 2026-11-29 - Maintenance And Update Inspection
+
+- Read-only checks over working VPN approximately 18:08-18:11 CET. Preserved
+  earlier notes and unrelated changes. KUHNLE boot November 15 14:20:50,
+  build 20348.5870. Fresh scan at 18:09:07 succeeded, ResultCode 2, zero
+  applicable non-hidden software updates. KB5131089/KB5131090 still report
+  November 14 installation. CBS/WU flags false; no update or reboot performed.
+- SQLBase, SSH, Netlogon, time, VMware Tools, ESET/management agent and all
+  four sampled Panda services are Running/Automatic. C: Healthy,
+  19.89/49.37 GiB free/total; D: 33.68/49.98 GiB; both disks Online/Healthy.
+  Ten VSS writers Stable/No error. PDC time, leap 0, stratum 5, sync 17:53:23.
+- Both local and domain SSH work; domain SID lookup and secure-channel test
+  pass. This supersedes November 15's failed domain access, without identifying
+  the recovery sequence or a durable fix. RPC endpoint auth remains 1;
+  incoming NTLM restriction 0. WinRM Stopped/Disabled; broad SSH disabled and
+  custom 22/5985 source scope still the two trusted addresses. No policy change.
+- Initial msiexec worker already present, started 18:06:38; parent services.exe.
+  Five-second sample showed zero CPU increase. No competing installer or
+  FormatOps task was started. A service-parent PID alone does not establish
+  which management system requested the original installation/removal.
+- Dedicated MSI query (up to 500 events within seven days) returned 252 error
+  10005 records, all ESET Server Security error 5004 requesting an uninstall
+  password. Returned times November 22 19:06:39-November 29 18:06:40. The
+  broader Application review was capped at 200 and returned 197 MSI records;
+  use the dedicated 252 count for this failure, not the truncated summary.
+- Pending rename queue: 1,542 non-empty strings, of which 1,536 are ESET
+  sources marked delete-only. ESET sources contain 1,025 distinct strings;
+  no corresponding source currently exists after native-prefix normalization.
+  The registered current ekrn.exe path is not queued. Remaining strings:
+  Edge 4, TeamViewer 1, other 1. No queue entries were deleted. Do not infer
+  a mandatory servicing reboot or successful removal from these queue entries.
+- ESET Server Security remains 13.0.12007.0; Management Agent now
+  13.4.1028.0, InstallDate November 24. WatchGuard Agent remains
+  1.25.14.0000 / MSI 2.31.00; EDR Core 8.00.26.0012 / MSI 13.01.15.
+  No PluginLauncher event 1000 returned in the bounded query since October
+  22. Cloud receipt, successful daily execution and coexistence policy are
+  not verified. No product removal, password bypass or protection change.
+- Other seven-day groups: TPM-WMI 1803 x14, DNS 1014 x1, DCOM 10016 x2,
+  Perflib 1008 x3. No application transaction was tested.
+- Veeam logs: primary Success November 28 00:11:13, NAS4 copy Success
+  November 28 02:25:27, replication Success November 27 16:12:25.
+  No restore test or native restore-point audit. No backup operation changed.
+- Routine update/service/access checks complete; investigate the initiating
+  endpoint-management removal task next. Preserve local access and protection.
+  No reboot, cleanup, host or AD/GPO changes performed; host SSH refused.
+
+## 2026-12-12 - Maintenance And Update Inspection
+
+- December 12 inspection at 08:40-08:42 CET. Boot December 11 18:44:46,
+  build 20348.6019. KB5134643, KB5143584 and KB5137287 report installation
+  December 11. Windows Update search succeeded (result 2) at 08:40:38
+  with zero applicable non-hidden software updates. CBS/WU flags clear.
+  TiWorker and TrustedInstaller were present. No FormatOps task was found.
+- SQLBase, VMware Tools, SSH, time, Netlogon, ESET and the four checked
+  Panda services run. Both SSH aliases, domain account lookup and local
+  secure-channel test pass after the reboot. RPC endpoint authentication
+  remains 1. WinRM Stopped/Disabled, broad SSH disabled and custom
+  22/5985 scopes retain the two trusted sources.
+- Both volumes and disks Healthy. C: 16.25/49.37 GiB free/total, down
+  from 19.89 GiB on November 29. D: 33.62/49.98 GiB free/total.
+  Ten VSS writers stable. PDC time leap 0, stratum 5, last sync 08:34:50.
+  Bounded warnings include TPM-WMI 1803, December 11 Netlogon 5719,
+  printer policy 4098 and shutdown/startup service events.
+- ESET Server Security is now 13.1.12006.0, with agent 13.4.1028.0.
+  A dedicated seven-day search returned 252 ESET MSI 5004 errors, including
+  22 since the last boot. Last was December 12 08:06:41. WatchGuard agent
+  log records UninstallThirdParty at 08:06:27, ESET-specific uninstall
+  activity at 08:06:33, and ESET uninstall failure at 08:06:50. These
+  records identify the local WatchGuard task associated with the blocked
+  removal. Cloud policy and the intended coexistence settings remain
+  unverified. ESET remains running.
+- All 66 non-empty rename strings are ESET delete-only sources and none
+  currently resolves to an existing path, down from 1,536 ESET strings
+  November 29. Queue untouched. WatchGuard Agent 1.25.14.0000 and EDR
+  Core 8.00.26.0012 remain registered. No PluginLauncher crash returned
+  in the bounded query since October 22.
+- Veeam logs show primary Success December 12 04:26:01 and replication
+  Success December 11 16:51:50. Latest verified NAS4 task Success is
+  November 28 02:25:27. Later off-host copy and restore usability remain
+  unverified. No update, reboot, cleanup or access/security change.
