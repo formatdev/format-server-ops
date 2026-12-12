@@ -6,6 +6,70 @@ Wazuh health checks, and reboot decisions for `format-wazuh`.
 Do not record passwords, API tokens, backup passwords, registry credentials,
 certificate private keys, enrollment secrets, or other secrets here.
 
+## 2026-12-12 - Ubuntu Updates And Wazuh Health Check
+
+- Confirmed SSH alias, hostname, public addresses, Ubuntu 24.04.5 LTS and
+  package/systemd deployment. Docker and Compose were not found. The
+  manager, indexer and dashboard remain on `4.14.11-1`, Filebeat on
+  `7.10.2-2`; no newer candidates in the configured Wazuh repository.
+- Created and validated the root-only configuration recovery archive at
+  `/root/wazuh-maintenance-20261212-sIYiel/config-before.tgz` (417 KiB).
+  Verified all four preserved October incident artifacts against saved
+  checksums. No current full index-data backup or restore was verified.
+- Refreshed APT metadata, simulated and downloaded the eligible upgrades.
+  Upgraded `nftables` and `libnftables1` to `1.0.9-1ubuntu0.2` and
+  `qemu-guest-agent` to `1:8.2.2+ds-0ubuntu1.20`, without adding or removing
+  any packages. Final simulation deferred only 14 phased packages; no
+  dpkg audit findings. UFW stayed active and the separate nftables unit
+  stayed disabled/inactive. Firewall rules and protected configuration
+  checksums matched before and after the update.
+- All four Wazuh services, UFW and Fail2ban were active, with no failed
+  units. Dashboard/API/indexer checks returned 302/401/401, and Filebeat
+  passed its TLS/output test. The indexer reported expected single-node
+  yellow: 409 active primary shards, 31 unassigned replicas, no initializing
+  shards or pending tasks. Latest alert was six seconds old at verification;
+  BDC, PDC and Exchange3 were sending fresh events.
+- All 90 alert indices retained the 90-day policy without failures.
+  Local retention ran successfully at 03:41:51 UTC and the timer is active.
+  The deployed policy script/units and rule `110310` matched Git. The
+  four November 15 routine group-change test records remained searchable
+  at level 5. No AD changes or tests were made this round.
+- Agent inventory: 14 active and 21 disconnected remote agents, none never
+  connected. All nine server agents and Mac `043 MBP-PCZ` (agent 4.14.10)
+  active; revoked agent 045 still absent. Root 64% used (27 GiB free),
+  index volume 47% used (40 GiB free).
+- Confirmed public IPv4 ingestion port 1514 reachable and enrollment
+  port 1515 timed out; IPv4/IPv6 rules unchanged. Enrollment still
+  password-protected with duplicate replacement disabled; certificate
+  valid until October 31, 2027. SSH remains key-only with forwarding off.
+- No VO sender staged, no Wazuh email integration enabled, and Postfix
+  disabled/inactive. No email sent, storage cleanup, or service policy
+  changes.
+- Reboot was already required on arrival. Running kernel remains
+  `6.8.0-151-generic`; kernel `6.8.0-155-generic`, initramfs and GRUB entry
+  verified. Left the reboot pending until separately approved.
+
+### Approved Reboot And Recovery
+
+- After Peter approved, rechecked configuration archive and configuration
+  checksums, verified fresh ingestion and flushed the indexer with no
+  failed shards. Requested reboot at 07:43:48 UTC (08:43:48 CET).
+- New boot recorded at 07:44:02 UTC on `6.8.0-155-generic`. No reboot
+  marker, failed units, dpkg audit findings or boot-journal errors.
+- Dashboard temporarily returned 503 during shard recovery, then returned
+  the normal 302 login redirect. All four Wazuh services active; Filebeat
+  output and TLS verification passed. Indexer settled to the expected
+  single-node yellow with 409 active primary shards, 31 unassigned
+  replicas, and no initializing shards or pending tasks.
+- At 07:46 UTC, verified searchable alerts timestamped after boot from
+  BDC, PDC and Exchange3, with no failed search shards. All nine server
+  agents and Mac `043 MBP-PCZ` active; roster remained 14 active and 21
+  disconnected. All 90 indices retained their 90-day policy without
+  failures; the local retention timer and vulnerability scanner were active.
+- Configuration checksums and UFW rules matched the pre-update baseline.
+  Public IPv4 TCP 1514 reachable; TCP 1515 still timed out. Postfix and
+  Wazuh alert mail remained disabled. Final root 62% used, index volume 46%.
+
 ## 2026-11-29 - Wazuh 4.14.11 And Kernel Reboot
 
 Window: approximately 18:08-18:22 CET. Wazuh host only; no cloud-service,
