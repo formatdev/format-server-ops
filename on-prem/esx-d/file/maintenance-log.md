@@ -536,6 +536,29 @@ Maintainer: Codex with Peter
 - Recent bounded event samples include Aether Agent, WatchGuard EDR Core installer test-execution, and legacy Perflib warnings. All four enumerated Panda endpoint/agent services are Running/Automatic. The exact Aether-only provider query was rejected by Event Log; a broader query returned Aether 201/202 records without rendered messages. No claim of a confirmed endpoint upgrade failure or full protection validation is made; review the vendor console and pending rename state separately.
 - Backups were operator-confirmed for this round. No applicable Windows update was found, and no install, reboot, trust reset, firewall/GPO change, desktop-document write, redirected-folder change or legacy/user-data deletion was performed.
 
+## 2026-11-15 - November Update Round
+
+- Local and domain SSH succeeded. PDC secure-channel verification returned True and Netlogon reported PDC status 0. SSH, Netlogon, SMB server, and spooler were running; WinRM was intentionally stopped/disabled, with no active TCP 5985 listener.
+- PDC applied the expected computer policies, including NTLM Allow, Allow remote Admin, and Windows Update. Both host-specific RPC overrides were filtered out. Key-only SSH settings and the Domain firewall rule scopes for SSH and WinRM were unchanged (`192.168.1.73`, `192.168.113.2`).
+- Server 2022 build `20348.5870`, booted November 14 at 01:28. Windows logged successful `KB5131090` installation. A local SYSTEM Windows Update scan returned zero applicable updates; CBS and Windows Update reboot flags were clear. There were 90 nonempty pending rename entries, tracked separately from servicing reboot flags. C: 46.98 GiB, D: 315.97 GiB, F: 1909.99 GiB, G: 4528.48 GiB free.
+- Expected file, archive, print, and administrative shares were present. Sampled three open SMB handles: two under `D:\RedirectedFolders`, none under `D:\Users`. Administrator Documents resolves to the current redirected share. Legacy Documents dates for Administrateur and harry.haag are still newer than the corresponding redirected targets; the former marie-luise.smaczny legacy directory remains absent. All three desktop Markdown files remain present with April 6 timestamps.
+- The bounded error sample found MSI Installer and Perflib entries; no diagnosis of an MSI or endpoint failure was made. Veeam recorded a FILE restore point on November 14, but the overall primary job and latest NAS copy failed; see [ESX-D status](../README.md).
+- The temporary scan task and report were removed. No update install, power action, GPO or firewall change, desktop document edit, or user-data cleanup was performed.
+
+## 2026-11-29 - End-of-Month Maintenance
+
+- Local and domain SSH succeeded. Secure channel against PDC passed; Netlogon was using BDC with status 0. SMB and spooler were running, and expected file/archive shares were present.
+- WinRM remained stopped/disabled with no TCP 5985 listener. Both remote-admin rules remain enabled on the Domain profile and limited to `192.168.1.73` and `192.168.113.2`. Policy applied from PDC and includes NTLM Allow, Allow remote Admin, and Windows Update.
+- Windows Server 2022 build `20348.5870`, `KB5131090` still installed. Windows Update scan succeeded with no applicable offers; CBS and Windows Update reboot flags were clear. C: 46.72 GiB, D: 315.86 GiB, F: 1904.32 GiB, G: 4511.46 GiB free.
+- SMB sample: 13 open handles total, 10 under redirected folders and none under the legacy Users tree. Some legacy Documents dates remain newer than their matching redirected targets. All three desktop Markdown files are present with April 6 timestamps.
+- No file cleanup, data or document edit on the server, update install, reboot, or policy/firewall change was performed.
+
+## 2026-12-12 - Mid-Month Maintenance
+
+- Local and domain SSH passed; secure channel against PDC passed. SMB and Print Spooler are running and expected shares are present. WinRM remains stopped/disabled with no TCP 5985 listener; existing SSH/WinRM firewall rules remain limited to `192.168.1.73` and `192.168.113.2` on the Domain profile. Computer policy came from BDC and includes NTLM Allow, Allow remote Admin, and Windows Update.
+- Server 2022 build `20348.6019`, booted at 01:30 after the December update. `KB5143584`, `KB5134643`, and `KB5137287` are installed. Windows Update scan succeeded with zero offers and CBS/Windows Update reboot flags clear. Free space: C: 42.78 GiB, D: 291.06 GiB, F: 1927.57 GiB, G: 4414.63 GiB.
+- Sampled 16 open SMB handles: 14 under redirected folders and two under the legacy Users tree. The legacy Documents tree still has mixed dates. All three desktop Markdown files remain present with April 6 timestamps. No cleanup, update, reboot, or production configuration change was made.
+
 ## Maintenance Template
 
 Date:
