@@ -3,7 +3,7 @@
 Runbook for maintaining the Hetzner VPS that hosts the Portainer-managed Docker
 Swarm environment.
 
-Last verified: 2026-11-29
+Last verified: 2026-12-12
 
 ## Host Facts
 
@@ -11,14 +11,15 @@ Last verified: 2026-11-29
 - Hostname: `format-cloud-1`
 - Public IP: `188.245.43.92`
 - OS: Ubuntu 24.04.5 LTS
-- Running kernel: `6.8.0-151-generic`
-- Docker Engine: `29.10.1`
+- Running kernel: `6.8.0-155-generic`
+- Docker Engine: `29.10.2`
 - Docker mode: single-node Docker Swarm
 - Primary public entrypoint: Traefik on HTTPS
 - Portainer stack: `portainer`
-- Portainer current version: `2.45.4 LTS`
-- Reboot state: no reboot pending after booting `6.8.0-151-generic`
-- Pending package maintenance: none after the November 29 upgrade
+- Portainer current version: `2.45.5 LTS`
+- Reboot state: no reboot pending after booting `6.8.0-155-generic`
+- Pending package maintenance: no eligible upgrades; 13 Ubuntu-phased
+  updates deferred
 
 ## Host Files
 
@@ -186,7 +187,7 @@ scp "hetzner-cloud-1:/data/portainer/data/backups/portainer-data-*.tar.gz" ~/Dow
 
 ## Portainer Upgrade
 
-Current host state: Portainer CE `2.45.4` for both server and agent.
+Current host state: Portainer CE `2.45.5` for both server and agent.
 
 Before upgrading:
 
@@ -208,7 +209,7 @@ restarting. Never print secrets from those files.
 Example:
 
 ```sh
-VERSION="2.45.4"
+VERSION="2.45.5"
 
 docker pull "portainer/portainer-ce:${VERSION}"
 docker pull "portainer/agent:${VERSION}"

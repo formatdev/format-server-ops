@@ -1,5 +1,17 @@
 # format-cloud-1 Host Maintenance Log
 
+## 2026-12-12 - Mid-Month Maintenance
+
+- Updated Traefik `3.7.22`, Cloudflared `2026.12.0`, Portainer server/agent
+  `2.45.5 LTS`, and the host's `tmux` package. All 24 Swarm services
+  converged; configured health and public route checks passed.
+- Verified the December 11 Synology backup and both post-change EC4 runs.
+- In the approved outage, installed all seven remaining eligible host
+  updates (Docker `29.10.2`, containerd `2.4.3`) and booted kernel
+  `6.8.0-155-generic`. All 24 services, container health checks, and public
+  routes recovered. No reboot marker; 13 Ubuntu-phased updates remain.
+- [Complete checks, application follow-ups, and rollback files](maintenance-2026-12-12.md).
+
 ## 2026-11-29 - End-Of-Month Maintenance
 
 - Applied all 20 host package updates across two passes, including Docker
