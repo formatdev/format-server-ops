@@ -1,5 +1,61 @@
 # format-dsk Maintenance Log
 
+## 2026-12-12 - TIM 1.0.2
+
+- DSK commit `ce13299` updates Slim to `4.16.1`, Slim PSR-7 to `1.8.2`
+  and legacy TIM FPDI to `2.6.11`. Upstream release notes identified
+  security fixes while both Composer audits reported no advisories.
+  The published PHP 8.4 Bookworm base digest still matched the pinned digest.
+- Composer validation, PHP lint and the legacy PDF generation and parsing
+  smoke test passed. Apache, Twig, both Firebird drivers and the API version
+  endpoint passed in the isolated TIM build and the exact published image.
+- [Manual TIM workflow](https://github.com/formatdev/dsk/actions/runs/48948346783)
+  published `esst/format-dsk-tim:1.0.2` at
+  `sha256:f13506904fae7762f988c4dc11145c1f7d651c3c1fc4017050cee6010e5b5e77`.
+  The authenticated workstation pulled and transferred the amd64 image
+  after the Swarm host's direct pull was denied. The imported image ID matched
+  the registry manifest's config digest
+  `sha256:76289194565ceb797839871d6c13a53379038ca94ad0856d5641362d6a58635d`.
+- Swarm runs TIM at 1/1 from `format-security/format-dsk-tim:1.0.2`.
+  Portainer Compose ID 8 uses the same local tag. The home page and API
+  version endpoint returned HTTP 200 on the origin and public routes.
+  PM is disabled. Authenticated Firebird workflows were outside the smoke test.
+- Protected recovery directory on the host: `/root/dsk-tim-1.0.2.odq1G22g`.
+  It contains the prior service specification, prior Compose file and
+  gzip-tested `format-dsk-tim-1.0.2.tar.gz` (SHA-256
+  `d3171c696955402c86949e12b4f3114c689d9c405351b785aac0a2f3aa83f806`).
+  To roll back, restore the saved TIM image reference and redeploy the
+  retained `format-security/format-dsk-tim:1.0.1` local image.
+
+## 2026-12-06 - TIM 1.0.1
+
+- DSK commit [32cdeb6](https://github.com/formatdev/dsk/commit/32cdeb6d10375cc7987bf39bcff15db065f68e3f)
+  pins PHP `8.4.28` on Bookworm and updates Twig to `3.31.1` for nine
+  advisories. Legacy TIM FPDI moves to `2.6.10` for CVE-2026-45802.
+  Both locked audits, Composer validation, PHP lint and the legacy PDF smoke
+  test passed.
+- [Manual TIM workflow](https://github.com/formatdev/dsk/actions/runs/47679144562)
+  published `esst/format-dsk-tim:1.0.1` at
+  `sha256:bb5454fa75d09a938eb04fce3ab45f84546ef17ef6c42d8f83986aaec123c24a`.
+  The host was denied a direct Docker Hub pull. The authenticated workstation
+  pulled the registry digest and transferred the amd64 image. The imported
+  image ID matched the registry manifest's config digest
+  `sha256:4296aec1bbee399c01346b40cd5028eef78f6a2f39ead6984321fadbeb505612`.
+- Apache config, PHP modules, Firebird drivers, Twig escaping and the
+  unauthenticated API version route passed in isolation. Swarm runs
+  `format-dsk_tim` at 1/1 from `format-security/format-dsk-tim:1.0.1`;
+  Portainer Compose ID 8 uses the same local tag. The origin and public root
+  and API version routes returned HTTP 200 after rollout. PM is disabled.
+  Authenticated Firebird workflows were outside the smoke test.
+- Protected recovery directory on the host: `/root/dsk-tim-1.0.1.18Q7GgUv`.
+  Contains the prior service specification, prior Compose file and gzip-tested
+  `format-dsk-tim-1.0.1.tar.gz` (SHA-256
+  `ff2a11c3eb0e5ed120510db4066713a2e48b5fd46e2cbf817fe87347be66c999`).
+  To roll back, use the retained November 15 local image
+  `format-security/format-dsk-tim:1.0.0-php8.4.27-twig3.30.0-slim4.15.3`
+  and restore the saved TIM image reference. That image predates the December
+  security fixes.
+
 ## 2026-11-15 - Slim Security Patch
 
 - Updated Slim `4.15.1` to `4.15.3` in TIM source and the deployed image.

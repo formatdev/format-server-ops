@@ -7,10 +7,14 @@ This runbook documents the `format-dsk` custom app stack hosted through Portaine
 - stack: `format-dsk`
 - TIM service: `format-dsk_tim`
 - TIM hostname: `dsk-tim.format.lu`
-- TIM image: `format-security/format-dsk-tim:1.0.0-php8.4.27-twig3.30.0-slim4.15.3`
-- PHP `8.4.27`, Twig `3.30.0`, Slim `4.15.3`, verified 2026-11-15
-- image availability: local to `format-cloud-1`; registry publication pending
-  write-capable credentials. See [emergency runtime build and recovery](../_host/php-security-20261021/README.md).
+- TIM image: `format-security/format-dsk-tim:1.0.2`
+- PHP `8.4.28`, Twig `3.31.1`, Slim `4.16.1`, Slim PSR-7 `1.8.2`,
+  verified 2026-12-12
+- Registry release: `esst/format-dsk-tim:1.0.2` at
+  `sha256:f13506904fae7762f988c4dc11145c1f7d651c3c1fc4017050cee6010e5b5e77`.
+  The Swarm host uses a local copy of this exact image. Load the recovery
+  archive before scheduling TIM on any replacement node until registry read
+  access is available there.
 - backend port: `80`
 - reverse proxy: Traefik on external Docker network `proxy`
 
@@ -19,14 +23,13 @@ This runbook documents the `format-dsk` custom app stack hosted through Portaine
 - `format-dsk_tim` remains live and routed at `https://dsk-tim.format.lu/`.
 - `format-dsk_pm` is intentionally disabled and is no longer present as a live
   Swarm service.
-- `https://dsk-pm.format.lu/` currently returns Traefik `404`, which is
-  expected while the PM service remains disabled.
+- Public DNS for `dsk-pm.format.lu` was removed when PM was disabled.
 
 ## Version Check
 
-TIM currently uses the emergency runtime image documented above, retaining the
-application from `esst/format-dsk-tim:1.0.0`. Its PHP branch is 8.4. Keep the
-patched local image available until a verified registry replacement is deployed.
+TIM uses the published `1.0.2` build from DSK commit `ce13299`, transferred to
+the host and verified by image ID. Keep the `1.0.1` local image and the
+pre-change Compose file for rollback. See [maintenance-log.md](maintenance-log.md).
 
 Source repo:
 
@@ -41,12 +44,11 @@ next regular build:
 
 ```bash
 cd /Users/czibulapeter/Documents/GitHub/dsk
-docker pull php:8.4.27-apache-bookworm
-docker run --rm --entrypoint php php:8.4.27-apache-bookworm -v
+docker buildx imagetools inspect php:8.4-apache-bookworm
 ```
 
-The older `tim/docker/Dockerfile` is a legacy PHP 7.4 path and is not the live
-TIM build. PM remains disabled.
+The older `tim/docker/Dockerfile` builds the legacy TIM tree. The published TIM
+image uses `tim-v3/Dockerfile`. PM remains disabled.
 
 Audit application dependencies from the active API path rather than the legacy
 `tim/` directory:
@@ -56,10 +58,9 @@ cd /Users/czibulapeter/Documents/GitHub/dsk/tim-v3/API
 composer audit --locked
 ```
 
-On November 15 Twig was updated to `3.30.0` and Slim to `4.15.3` in TIM
-source and in a [dependency-only image layer](tim-deps.Dockerfile) on the
-verified emergency PHP image. The locked Composer audit reported no advisories.
-See the [verification and recovery record](../_host/maintenance-2026-11-15.md#tim-slim-patch).
+The December 12 locked audits for `tim-v3/API` and legacy `tim/` both reported
+no advisories. That round also applied upstream security fixes confirmed in the
+Slim, Slim PSR-7 and FPDI release notes.
 
 ## Maintenance Checklist
 
@@ -71,9 +72,8 @@ See the [verification and recovery record](../_host/maintenance-2026-11-15.md#ti
 4. Record the current source repo commit.
 5. Run the base-image freshness commands above and record whether updates are available.
 6. Compare the live image with Peter's latest accepted build.
-7. Confirm `https://dsk-tim.format.lu/` returns an expected status, and treat
-   `https://dsk-pm.format.lu/` `404` as expected only when PM is intentionally
-   disabled.
+7. Check the TIM home page and `/API/dsknet/versionText`. Check PM routing
+   only when PM is enabled.
 8. Review logs for frontend errors, API failures, auth failures, and missing assets.
 9. Confirm whether the live service has persistent data or depends on external APIs.
 10. If updating, test the live TIM route before closing the maintenance window.
