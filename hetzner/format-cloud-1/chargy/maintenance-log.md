@@ -1,5 +1,20 @@
 # chargy Maintenance Log
 
+## 2026-12-12 - Chargy v2.3.7 Deployment
+
+- Peter redeployed `chargy_app` on `format-cloud-1` from v2.3.6 to
+  [v2.3.7](https://github.com/formatdev/Chargy/releases/tag/v2.3.7). The
+  [release build](https://github.com/formatdev/Chargy/actions/runs/48948946190)
+  published `esst/chargy:2.3.7` and `latest` with the same digest.
+- Swarm reported the update complete at `1/1` with live image
+  `esst/chargy:latest@sha256:eb8e12221d4ba46484ac263bd00356ddc0cae67640c277e58839b609c525d9b9`.
+  The deployed container reported PHP `8.3.37`, Laravel `13.46.0`, and Horizon
+  running. The [public login page](https://chargy.format.lu/auth/login) returned
+  HTTP `200`; authenticated workflows were not tested by these checks.
+- No database migration files changed in the release. The
+  [Loeffler instance](../chargy-loeffler/maintenance-log.md#2026-12-12---chargy-v237-deployment)
+  was updated to the same image.
+
 ## 2026-10-31 - End-Of-Month Maintenance
 
 - Observed app release `2.3.1`, PHP `8.3.36`, source revision
