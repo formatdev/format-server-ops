@@ -1,5 +1,35 @@
 # format-dsk Maintenance Log
 
+## 2026-12-18 - TIM 1.0.3
+
+- Applied the December 17 [PHP 8.4.29 security release](https://www.php.net/releases/8_4_29.php)
+  to DSKnet V3 on the self-hosted Linux stack. [DSK 05e0115](https://github.com/formatdev/dsk/commit/05e011501cc7b96e5fe6737f321396965cd0e27d)
+  pins the official Bookworm Apache base. Both locked Composer audits were
+  clear. Packagist flagged the workstation Composer version for an update.
+- [Manual TIM workflow](https://github.com/formatdev/dsk/actions/runs/50280038624)
+  published `esst/format-dsk-tim:1.0.3` at
+  `sha256:eb124cc7dbb72fe4c8fba0118dc4a738dffc103a67831f03983ce85cb8a307c1`.
+  The host's registry pull was denied. Transferred the digest-pinned image
+  from the authenticated workstation. Its amd64 config digest matches the
+  live image ID `sha256:c0dd3da5febeac368729e9ebdc0c9da58261aa31ffe77a0142388acdf4919b50`.
+- Isolated HTTP probes on the candidate and the published image confirmed
+  PHP 8.4.29 through Apache and both Firebird drivers. Module comparison,
+  Twig escaping and the API version response passed.
+- The first origin check returned 404 and triggered rollback to 1.0.2.
+  The second rollout passed three consecutive checks. Swarm runs 1/1
+  and Portainer Compose ID 8 references `format-security/format-dsk-tim:1.0.3`.
+  Both public and origin home and API version routes returned 200.
+  Testing covered unauthenticated routes only.
+- Protected pre-change Compose and service files are in
+  `/root/dsk-tim-1.0.3.AvGMxgZE/`. Gzip-verified release archive
+  `/root/dsk-tim-1.0.3.841UyAR1/format-dsk-tim-1.0.3.tar.gz` has SHA-256
+  `b567cb9895a94858000403d5655b666d82ad6b38a0cf72bd0d12fad1b757f583`.
+  The retained local 1.0.2 rollback image predates the December PHP fix.
+- PM is disabled on this stack. The Windows TIM VM was unreachable via
+  both SSH aliases while the on-prem VPN route was absent. Check any
+  separate Windows web server, DSKnet V2, Datafox receiver or mobile service
+  when internal access is available.
+
 ## 2026-12-12 - TIM 1.0.2
 
 - DSK commit `ce13299` updates Slim to `4.16.1`, Slim PSR-7 to `1.8.2`

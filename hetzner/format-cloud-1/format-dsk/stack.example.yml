@@ -22,8 +22,8 @@ services:
         - traefik.http.services.format-dsk-pm.loadbalancer.server.port=80
 
   tim:
-    # Local copy of the published 1.0.2 image; see README.md.
-    image: format-security/format-dsk-tim:1.0.2
+    # Local copy of the published 1.0.3 image; see README.md.
+    image: format-security/format-dsk-tim:1.0.3
     networks:
       - proxy
     deploy:

@@ -7,11 +7,11 @@ This runbook documents the `format-dsk` custom app stack hosted through Portaine
 - stack: `format-dsk`
 - TIM service: `format-dsk_tim`
 - TIM hostname: `dsk-tim.format.lu`
-- TIM image: `format-security/format-dsk-tim:1.0.2`
-- PHP `8.4.28`, Twig `3.31.1`, Slim `4.16.1`, Slim PSR-7 `1.8.2`,
-  verified 2026-12-12
-- Registry release: `esst/format-dsk-tim:1.0.2` at
-  `sha256:f13506904fae7762f988c4dc11145c1f7d651c3c1fc4017050cee6010e5b5e77`.
+- TIM image: `format-security/format-dsk-tim:1.0.3`
+- PHP `8.4.29`, Twig `3.31.1`, Slim `4.16.1`, Slim PSR-7 `1.8.2`,
+  verified 2026-12-18
+- Registry release: `esst/format-dsk-tim:1.0.3` at
+  `sha256:eb124cc7dbb72fe4c8fba0118dc4a738dffc103a67831f03983ce85cb8a307c1`.
   The Swarm host uses a local copy of this exact image. Load the recovery
   archive before scheduling TIM on any replacement node until registry read
   access is available there.
@@ -27,8 +27,8 @@ This runbook documents the `format-dsk` custom app stack hosted through Portaine
 
 ## Version Check
 
-TIM uses the published `1.0.2` build from DSK commit `ce13299`, transferred to
-the host and verified by image ID. Keep the `1.0.1` local image and the
+TIM uses the published `1.0.3` build from DSK commit `05e0115`, transferred to
+the host and verified by image ID. Keep the `1.0.2` local image and the
 pre-change Compose file for rollback. See [maintenance-log.md](maintenance-log.md).
 
 Source repo:
