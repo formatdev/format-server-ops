@@ -449,9 +449,15 @@ Maintainer: Codex with Peter
 - Apache syntax passed. CLI module lists matched with Apache's bin on PATH.
   Running Apache loaded PHP 8.2.37, PDO Firebird and InterBase. DSK services
   and Firebird were running. DSK_Reprise completed with result 0 at 12:34
-  and the PHP error log had not grown. Local DSKnet GET returned 200. Datafox HEAD
-  returned 403 before and after. Verify the next real device transmission
-  and authenticated DSKnet use separately.
+  and the PHP error log had not grown. Local DSKnet GET returned 200.
+  Authenticated DSKnet use remains untested.
+- Datafox follow-up (12:32:53 to 12:42:53 local time): two devices sent
+  four status requests and two real badge events to `/datafox.php`. All six
+  returned HTTP 200. The 403 responses were from local probes only.
+  The receiver logged `status=ok` with no error message for both events
+  (12:34:44 and 12:35:38). Both appeared in the valid bookings archive.
+  No new PHP errors or rejected bookings were logged. `DSK_Reprise` returned
+  0 at 12:42. This confirms receipt, not independent database verification.
 - Protected recovery directory: `C:\ProgramData\DSK-PHP-20261218-k9nIYzgj`.
   For emergency rollback, stop DSKApache and DSKSyncBKAbs0, set aside the
   current `PHP8` directory under `C:\DSK\WebSrv24_php82`, restore
