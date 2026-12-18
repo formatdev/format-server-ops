@@ -1177,6 +1177,21 @@ Follow-up:
   database and original encryption key. The PePs integration PR remains draft;
   this is a versioned hosted pilot.
 
+## 2026-12-18 - PePs deployment configuration cleanup
+
+- Manage production image updates in the `peps` stack YAML in Portainer
+  (stack 27). Its shared `x-app.image` is set directly to `esst/peps:latest`;
+  the five running app services use the resolved v0.2.1 digest.
+- No active stack, job or deployment script references the legacy host
+  `/data/peps/deploy.env`. The scheduled SQL dump uses the running MySQL
+  container and does not read the file. The backup schedule was not changed.
+- Moved the unused `deploy.env` and its matching `deploy.yml` out of
+  `/data/peps` into the root-only archive
+  `/root/maintenance-20261218/peps-legacy-deploy.jY6vMv`. Keep them for
+  reference only; do not use them to redeploy PePs.
+- No redeploy or restart. All six tasks stayed at 1/1 with unchanged container
+  IDs; web and MySQL remained healthy, and `/up` and `/login` returned HTTP 200.
+
 ## Maintenance Template
 
 Date:
