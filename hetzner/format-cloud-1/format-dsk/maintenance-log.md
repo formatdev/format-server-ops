@@ -25,10 +25,10 @@
   `/root/dsk-tim-1.0.3.841UyAR1/format-dsk-tim-1.0.3.tar.gz` has SHA-256
   `b567cb9895a94858000403d5655b666d82ad6b38a0cf72bd0d12fad1b757f583`.
   The retained local 1.0.2 rollback image predates the December PHP fix.
-- PM is disabled on this stack. The Windows TIM VM was unreachable via
-  both SSH aliases while the on-prem VPN route was absent. Check any
-  separate Windows web server, DSKnet V2, Datafox receiver or mobile service
-  when internal access is available.
+- PM is disabled on this stack. Once VPN access was restored, the separate
+  [Windows TIM server](../../../on-prem/esx-d/tim/maintenance-log.md#2026-12-18---dsk-php-security-update)
+  serving DSKnet V2 and Datafox was updated from PHP 8.2.18 to 8.2.37.
+  No separate PM virtual host was enabled there.
 
 ## 2026-12-12 - TIM 1.0.2
 

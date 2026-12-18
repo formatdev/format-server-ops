@@ -1,8 +1,8 @@
 # TIM Runbook
 
-Starter runbook for the `Tim` VM on ESX-D.
+Runbook for the `Tim` VM on ESX-D.
 
-Last updated: 2026-04-18
+Last updated: 2026-12-18
 
 ## Known State
 
@@ -10,7 +10,10 @@ Last updated: 2026-04-18
 - Expected Windows hostname: `TIM`
 - Expected IP from local SSH config: `192.168.1.12`
 - Expected SSH aliases: `win-tim`, `winad-tim`
-- Role: verify during next maintenance
+- Role: TiM, Firebird, DSKnet V2 (HTTP 80) and Datafox receiver (HTTP 81).
+- `DSKApache` loads PHP 8.2.37 from `C:\DSK\WebSrv24_php82\PHP8`.
+  This is separate from the [public TIM container](../../../hetzner/format-cloud-1/format-dsk/README.md).
+- For PHP checks and recovery, see the December 18 [maintenance entry](maintenance-log.md#2026-12-18---dsk-php-security-update).
 
 ## First Checks
 

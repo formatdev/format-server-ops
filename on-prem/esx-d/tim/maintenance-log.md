@@ -432,6 +432,33 @@ Maintainer: Codex with Peter
 - Recent Netlogon 5719 errors recur approximately every four hours (sampled October 31 at 03:29, 07:31 and 11:33), while the current trust/SSH checks pass. A bounded Application sample also contains legacy Perflib errors. The recurrence is a follow-up, not proof of a currently broken channel or justification for another password reset.
 - Backups were operator-confirmed. No update, reboot, session termination, service restart, trust reset, policy/firewall or data change was performed.
 
+## 2026-12-18 - DSK PHP Security Update
+
+- Both SSH aliases reached Tim over VPN. DSKApache served DSKnet V2 on
+  port 80 and Datafox on 81, with no separate PM virtual host enabled.
+  Both used the same Apache module, PHP 8.2.18 TS x64.
+- Installed PHP 8.2.37 for the [December 17 security release](https://www.php.net/archive/2026.php)
+  using the PHP82 payload from [DSK](https://www.dsk.lu/files/20261218/Maj-PHP.zip).
+  Inner ZIP SHA-256: `e49f43ca4a29e2799b0c6a31a301e4d1367a64b702582682647e080180313188`.
+  All 68 shared DLLs and executables matched the official Windows build.
+  The DSK InterBase extension matched the existing DLL.
+- Staged and verified the files separately instead of running the vendor
+  script unattended. Preserved php.ini, sessions and logs, updated Apache's
+  libsasl.dll and restarted only DSKApache and DSKSyncBKAbs0 (12:32:43 to
+  12:32:53 local time). No Windows reboot or Firebird restart.
+- Apache syntax passed. CLI module lists matched with Apache's bin on PATH.
+  Running Apache loaded PHP 8.2.37, PDO Firebird and InterBase. DSK services
+  and Firebird were running. DSK_Reprise completed with result 0 at 12:34
+  and the PHP error log had not grown. Local DSKnet GET returned 200. Datafox HEAD
+  returned 403 before and after. Verify the next real device transmission
+  and authenticated DSKnet use separately.
+- Protected recovery directory: `C:\ProgramData\DSK-PHP-20261218-k9nIYzgj`.
+  For emergency rollback, stop DSKApache and DSKSyncBKAbs0, set aside the
+  current `PHP8` directory under `C:\DSK\WebSrv24_php82`, restore
+  `original` as `PHP8` and the saved `libsasl.dll` to `Apache\bin`.
+  Restart both services and verify modules, HTTP and real device receipt.
+  Preserve newer session and log data. Version 8.2.18 lacks security fixes.
+
 ## Maintenance Template
 
 Date:
