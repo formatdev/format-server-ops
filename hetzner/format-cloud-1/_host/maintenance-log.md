@@ -1,5 +1,16 @@
 # format-cloud-1 Host Maintenance Log
 
+## 2026-12-18 - Security Maintenance
+
+- Updated Traefik to `3.7.23`, Cloudflared to `2026.12.2`, and Portainer
+  server/agent to `2.45.6 LTS`. Applied 13 eligible host updates without a
+  reboot or Docker daemon restart. All 24 services and route checks passed.
+- Verified the December 12 post-reboot and December 17 Synology backups.
+- Deployed PHP `8.3.38` to NoLimits and then phpMyAdmin. Verified both
+  services and updated their saved stacks. PePs requires a security release.
+  Canonical's kernel fix for CVE-2026-139281 is pending.
+- [Detailed security findings and recovery files](maintenance-2026-12-18.md).
+
 ## 2026-12-12 - Mid-Month Maintenance
 
 - Updated Traefik `3.7.22`, Cloudflared `2026.12.0`, Portainer server/agent

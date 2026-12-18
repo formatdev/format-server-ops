@@ -1,5 +1,13 @@
 # NoLimits Website Maintenance Log
 
+## 2026-12-18 - PHP 8.3.38 Security Rollout
+
+- Switched the runtime from `8.3.36` to `8.3.38`; persistent WordPress
+  core remains `7.2`. Database `SELECT 1`, public home page, and the
+  Cloudflare Access, XML-RPC, and REST restrictions checked out.
+- Updated saved Portainer Compose ID 4. See the
+  [verification and rollback record](../_host/maintenance-2026-12-18.md#approved-php-rollout).
+
 ## 2026-10-31 - End-Of-Month Maintenance
 
 - Local-only patched Apache image retained; PHP `8.3.36`, service `1/1`.

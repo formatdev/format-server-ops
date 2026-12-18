@@ -1,5 +1,13 @@
 # phpMyAdmin Maintenance Log
 
+## 2026-12-18 - PHP 8.3.38 Security Rollout
+
+- Switched the runtime from `8.3.36` to `8.3.38`; phpMyAdmin stays at
+  `5.2.3`. Login page, MariaDB TCP connectivity, and public Cloudflare
+  Access redirect verified. No authenticated phpMyAdmin login was attempted.
+- Updated saved Portainer Compose ID 2. See the
+  [verification and rollback record](../_host/maintenance-2026-12-18.md#approved-php-rollout).
+
 ## 2026-10-31 - End-Of-Month Maintenance
 
 - App remains `5.2.3`, PHP `8.3.36`, patched local-only image. Service `1/1`;
