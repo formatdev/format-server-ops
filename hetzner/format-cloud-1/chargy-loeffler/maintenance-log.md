@@ -1,5 +1,24 @@
 # chargy-loeffler Maintenance Log
 
+## 2026-12-18 - Chargy v2.3.8 Deployment
+
+- Peter redeployed `chargy-loeffler_app` on `format-cloud-1` from v2.3.7 to
+  [v2.3.8](https://github.com/formatdev/Chargy/releases/tag/v2.3.8).
+  Swarm reported a completed update at `1/1`. The running image,
+  `esst/chargy:latest@sha256:95d829408ef66328b94fcca86fa548c2934089b0590e1ce8bea809432d22c1f4`,
+  matches the `2.3.8` and `latest` tags published by
+  [release build 50296460050](https://github.com/formatdev/Chargy/actions/runs/50296460050).
+- Verified PHP-FPM `8.3.38` and valid FPM configuration, Laravel `13.46.0`,
+  all six patched Symfony components at `7.4.27`, Guzzle `7.19.1`, and
+  Guzzle PSR-7 `2.13.8`.
+- Horizon was running, Redis returned `PONG`, and 36 migrations were recorded
+  with none pending. The [public login page](https://chargy.loeffler.lu/auth/login)
+  returned HTTP `200`; unauthenticated `/dashboard` redirected there with
+  HTTP `302`. Peter reported the redeploy working; authenticated workflows
+  were not independently tested.
+- The [Format instance](../chargy/maintenance-log.md#2026-12-18---chargy-v238-deployment)
+  runs the same verified image.
+
 ## 2026-12-12 - Chargy v2.3.7 Deployment
 
 - Peter redeployed `chargy-loeffler_app` on `format-cloud-1` from v2.3.6 to
