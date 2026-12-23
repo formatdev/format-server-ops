@@ -1,5 +1,38 @@
 # format-dsk Maintenance Log
 
+## 2026-12-23 - TIM and PM 1.0.4 security release (not deployed)
+
+- DSK commits `39c65d2` and `7d9bd05` updated 11 TIM API packages and
+  three legacy TIM packages. Slim 4.16.3, PSR-7 1.9.0 and Twig 3.32.1
+  resolved nine Composer advisories (three high). Updated the middleware
+  to use the standard User-Agent header required by PSR-7 1.9. Both locked
+  audits and strict validations passed. Dependabot alerts were disabled.
+- Refreshed and pinned the PHP 8.4.29 Apache Bookworm base, verified the
+  Firebird extension revision and required libexpat1 2.5.0-1+deb12u6 or
+  newer. Removed Git and build dependencies after compiling the drivers.
+  Updated pinned Actions and retained manual dispatch only.
+- Local amd64 builds, PHP lint on shipped files, Apache, both Firebird
+  drivers, TIM home and API version, PM version, header handling, Twig
+  escaping, legacy PDF roundtrip, Compose validation and actionlint passed.
+  Excluded non-runtime vendor tests and a PHP 8-incompatible code sniffer.
+- [Manual workflow](https://github.com/formatdev/dsk/actions/runs/51279037148)
+  published both 1.0.4 images at commit `7d9bd05`. Pulled each by digest,
+  verified the amd64 manifests and repeated lint and smoke checks offline.
+  - `esst/format-dsk-tim:1.0.4`: `sha256:6deb0c43696c9a9dc9378a6fd9a64c16585a8097516b6ab803b4dc1234c6e0df`.
+  - `esst/format-dsk-pm:1.0.4`: `sha256:fc1c45c1e6f817445bd9cfafc705ce5d6d1b5c0647d6e928900d4055f81b76af`.
+- Docker Scout reported no available package fixes on either published image.
+  Each had 250 findings (3 critical, 30 high, 49 medium, 165 low, 3 unknown).
+  Critical package alerts were Perl CVE-2026-151128 and CVE-2026-151129
+  and Firebird CVE-2026-40342. The images contain Firebird client libraries,
+  not the database server. Assess server exposure separately.
+- Retire.js flagged Angular 17.3.5 and PDF.js 2.16.105 in the compiled TIM
+  assets. Obtain a patched vendor frontend. Legacy TIM also bundles older
+  jQuery, Moment and PDF.js. PM uses a separate Slim 2.6.3 copy. Review
+  compatibility before any framework major upgrade or PM reactivation.
+- Production check: TIM 1.0.3 at 1/1, public home and version HTTP 200.
+  PM disabled. No deployment, stable tag change or Windows update.
+  Verify authenticated workflows after a separately approved rollout.
+
 ## 2026-12-18 - TIM 1.0.3
 
 - Applied the December 17 [PHP 8.4.29 security release](https://www.php.net/releases/8_4_29.php)
