@@ -7,11 +7,11 @@ This runbook documents the `format-dsk` custom app stack hosted through Portaine
 - stack: `format-dsk`
 - TIM service: `format-dsk_tim`
 - TIM hostname: `dsk-tim.format.lu`
-- TIM image: `format-security/format-dsk-tim:1.0.3`
-- PHP `8.4.29`, Twig `3.31.1`, Slim `4.16.1`, Slim PSR-7 `1.8.2`,
-  verified 2026-12-18
-- Registry release: `esst/format-dsk-tim:1.0.3` at
-  `sha256:eb124cc7dbb72fe4c8fba0118dc4a738dffc103a67831f03983ce85cb8a307c1`.
+- TIM image: `format-security/format-dsk-tim:1.0.4`
+- PHP `8.4.29`, Twig `3.32.1`, Slim `4.16.3`, Slim PSR-7 `1.9.0`,
+  verified 2026-12-23
+- Registry release: `esst/format-dsk-tim:1.0.4` at
+  `sha256:6deb0c43696c9a9dc9378a6fd9a64c16585a8097516b6ab803b4dc1234c6e0df`.
   The Swarm host uses a local copy of this exact image. Load the recovery
   archive before scheduling TIM on any replacement node until registry read
   access is available there.
@@ -27,9 +27,10 @@ This runbook documents the `format-dsk` custom app stack hosted through Portaine
 
 ## Version Check
 
-TIM uses the published `1.0.3` build from DSK commit `05e0115`, transferred to
-the host and verified by image ID. Keep the `1.0.2` local image and the
-pre-change Compose file for rollback. See [maintenance-log.md](maintenance-log.md).
+TIM uses the published `1.0.4` build from DSK commit `7d9bd05`, transferred to
+the host and verified by image ID. Keep the `1.0.3` local image and
+`compose.103.yml` for emergency rollback. Never use `:latest` for this
+local repository. See [maintenance-log.md](maintenance-log.md).
 
 Source repo:
 
@@ -58,9 +59,9 @@ cd /Users/czibulapeter/Documents/GitHub/dsk/tim-v3/API
 composer audit --locked
 ```
 
-The December 12 locked audits for `tim-v3/API` and legacy `tim/` both reported
-no advisories. That round also applied upstream security fixes confirmed in the
-Slim, Slim PSR-7 and FPDI release notes.
+The December 23 locked audits for `tim-v3/API` and legacy `tim/` both reported
+no advisories after updates. See the release log for outstanding image and
+prebuilt frontend findings.
 
 ## Maintenance Checklist
 

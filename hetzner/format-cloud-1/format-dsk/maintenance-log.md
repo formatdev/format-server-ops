@@ -1,6 +1,29 @@
 # format-dsk Maintenance Log
 
-## 2026-12-23 - TIM and PM 1.0.4 security release (not deployed)
+## 2026-12-23 - TIM 1.0.4 deployment
+
+- On arrival, TIM was 0/1 and the origin returned 404. The update to the
+  unavailable local `:latest` tag was paused. Restored 1.0.3 first and
+  confirmed both routes responded before switching to 1.0.4.
+- Transferred the published amd64 image by digest. The running image ID
+  matches the manifest config `sha256:f52a8e4a62d002dd689c32fc152d8eb14007bd54a246204c03f457e1d72088ea`.
+  Portainer stack 8, the Swarm service and its image label now reference
+  `format-security/format-dsk-tim:1.0.4`. PM and Windows were unchanged.
+- Brief origin 404s during routing convergence, then three consecutive
+  successful home and API version probes. Public HTML, CSS, JS and API
+  version returned 200. All 24 services ran 1/1. No TIM restarts or startup
+  errors. Apache syntax, PHP module parity, both Firebird drivers and a
+  read-only database query passed. No user login or pointage was attempted.
+- Protected directory `/root/dsk-tim-1.0.4.okAmPWGW/` holds
+  service snapshots, Compose versions and the gzip-tested 1.0.4 archive
+  (SHA-256 `f1e8a6aab156a17940303a5292436917f7ca2c87a131487e1cc61ab015bcecd5`).
+  Retained the local 1.0.3 image and verified its December 18 archive
+  checksum and gzip integrity. For emergency rollback restore `compose.103.yml`
+  to Portainer stack 8 and switch only TIM and its stack image label to
+  `format-security/format-dsk-tim:1.0.3` without pulling. Recheck both
+  routes after convergence. Do not restore `compose.initial.yml` (`:latest`).
+
+## 2026-12-23 - TIM and PM 1.0.4 security release (publication only)
 
 - DSK commits `39c65d2` and `7d9bd05` updated 11 TIM API packages and
   three legacy TIM packages. Slim 4.16.3, PSR-7 1.9.0 and Twig 3.32.1
