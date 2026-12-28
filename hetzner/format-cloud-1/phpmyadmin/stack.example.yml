@@ -5,7 +5,7 @@ networks:
 services:
   phpmyadmin:
     # Local emergency image; see ../_host/php-security-20261021/README.md.
-    image: format-security/phpmyadmin:5.2.3-php8.3.36-apache
+    image: format-security/phpmyadmin:5.2.3-php8.3.38-apache
     networks:
       - proxy
     environment:
