@@ -1,5 +1,35 @@
 # Duplicati FC1 Maintenance Log
 
+## 2026-12-28 - Stable Upgrade And Isolated Restore
+
+- Confirmed scheduled Synology backup 347 succeeded without warnings/errors
+  and that the server was idle. Checked readability of the backup source roots.
+  Upgraded `2.4.1.0` to [2.4.1.2 stable](https://github.com/duplicati/duplicati/releases/tag/v2.4.1.2_stable_2026-11-30)
+  using the verified published digest
+  `sha256:c0bd06e8175b40ace43c3bfe1a4ba3e2f4e37127a27bd91a1b92846a35946937`.
+- Server schema 12, job schema 22, and 259 restore points remained unchanged;
+  both SQLite `quick_check` results were OK. The scheduled job's SFTP target,
+  host key pin, source filters, retention, and schedule were unchanged.
+- Synced only the image field in saved Portainer stack 25 after a stopped-state
+  archive. Compose validation passed and Portainer's status API returned
+  `2.45.6`. All 24 Swarm services returned to 1/1; Duplicati origin UI returned
+  200, its unauthenticated origin API returned 401, and public access still
+  redirected to Cloudflare Access.
+- Restored only `mariadb-all-databases-2026-12-28-180001.sql.gz` (7,322,227
+  bytes) from Synology fileset 347. Used the pinned SFTP key, a copied catalog,
+  a read-only container filesystem with isolated writable scratch, and no
+  production source mounts or local-block reuse. CLI exit 0; two backend
+  reads completed and no backend writes were logged. Byte comparison, gzip
+  integrity, and SQL completion-marker checks passed. No database import or
+  overwrite. Removed the test output, copied catalog and temporary credentials.
+- Local root-only rollback artifacts are under
+  `/var/backups/duplicati-fc1-20261228.1tMDtH/`: stopped Duplicati volume and
+  Portainer archives (both gzip-verified), previous stack definitions, and the
+  restore verification record. The previous image was retained.
+- Follow-up: verify the first scheduled backup on `2.4.1.2` (December 29 at
+  `18:30 UTC`). This release stops the backup if a source folder cannot be
+  read. No manual backup or retention job ran during this test.
+
 ## 2026-11-29 - Verified Scheduled Backups After Key Pin
 
 - First pinned run (November 15, operation 304) and November 28 run

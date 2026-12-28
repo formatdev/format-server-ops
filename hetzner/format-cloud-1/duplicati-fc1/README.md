@@ -3,7 +3,7 @@
 This folder documents the `duplicati-fc1` backup service hosted through
 Portainer on the Hetzner host `format-cloud-1`.
 
-Last verified: 2026-11-15.
+Last verified: 2026-12-28.
 
 Duplicati is part of the backup layer. Treat updates and configuration changes
 carefully, because backup metadata, destination credentials, and restore ability
@@ -26,9 +26,8 @@ off-server backups with a daily MariaDB dump included in the backup set.
 - Backup destination: Synology SFTP, user `FormatBU`
 - Synology destination path: `/FORMATBF/duplicati/format-cloud-1`
 - WatchGuard SFTP forwarding: [watchguard-sftp.md](./watchguard-sftp.md)
-- Current live image: `duplicati/duplicati@sha256:5df64d95abd79ddaa41897a6c234c956d6de03df767a1b8eb8c5baecf3162bbf`
-- Current observed digest: `sha256:5df64d95abd79ddaa41897a6c234c956d6de03df767a1b8eb8c5baecf3162bbf`
-- Latest stable release checked: `2.4.1.0_stable_2026-10-29`
+- Current live image: `duplicati/duplicati:2.4.1.2@sha256:c0bd06e8175b40ace43c3bfe1a4ba3e2f4e37127a27bd91a1b92846a35946937`
+- Latest stable release checked: `2.4.1.2_stable_2026-11-30`
 - Backend container port: `8200`
 
 Sensitive values are intentionally not stored in this repository. Keep them in
@@ -306,6 +305,12 @@ Docker Hub documents `duplicati/duplicati:latest` as the most recent stable
 release for the official image. Production is deployed with the tested digest
 from that tag rather than the mutable tag itself.
 
+Duplicati develops its release channels in parallel. The fourth number
+distinguishes releases within a version line; canary builds start at `.100`.
+The channel and date in the release name identify the build. A higher canary
+number does not mean there is a newer stable release. See the
+[maintainer's explanation](https://forum.duplicati.com/t/puzzled-with-releases-numbering/21789/2).
+
 On `2026-04-18`, the live image digest matched the current Docker registry
 `latest` index, and the container changelog showed
 `2.3.0.0_stable_2026-04-14`.
@@ -330,6 +335,11 @@ Important rollback note:
   with mode `0700` before upgrading.
 
 ## Restore Test
+
+On 2026-12-28, Duplicati `2.4.1.2` restored the same day's MariaDB dump from
+Synology into a disposable container with no production source mounts. The
+dump matched the original byte-for-byte, and gzip and SQL completion-marker
+checks passed. See the [upgrade and restore record](maintenance-log.md#2026-12-28---stable-upgrade-and-isolated-restore).
 
 On 2026-11-15 a file-level restore retrieved the November 14 MariaDB dump
 from Synology into a disposable container. It matched the original
