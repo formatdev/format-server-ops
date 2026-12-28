@@ -1394,3 +1394,93 @@ Backup evidence and outcome:
   usability were not verified.
 - No install, reboot, cleanup, replication or configuration change.
   Direct ESX-C SSH refused, leaving firmware and inventory unverified.
+
+## 2026-12-28 - Post-Restart Verification
+
+- vCenter recorded BDC power-on at 19:11:20 CET following the operator's ESX-C
+  restart. Windows booted at 19:11:25. Events 1074 and 6006 record the planned
+  stop at 18:58:26 and 18:58:29.
+- Both SSH aliases authenticate as the same domain administrator. AD, DNS,
+  DFSR, Netlogon, SSH, VMware Tools and ESET services were running. All five
+  focused DC checks passed. SYSVOL and NETLOGON were present. All five
+  inbound replication contexts from PDC reported zero failures, with
+  successful replication between 19:12:21 and 19:12:49.
+- Build 20348.6019. KB5134643, KB5143584 and KB5137287 were recorded as
+  installed December 11. The 19:12:51 Windows Update scan succeeded
+  (ResultCode 2) with zero applicable non-hidden software updates.
+  TiWorker and TrustedInstaller had exited by 19:14:55. CBS, WU and
+  pending-file-rename markers were clear at that recheck.
+- C: Healthy with 65.95/89.40 GiB free/total. Twelve VSS writers stable.
+  Time source PDC, stratum 5, leap 0, last sync 19:12:17. The bounded
+  event review included a shutdown service termination and startup time
+  and Schannel events. DC and VSS checks passed after startup.
+- WinRM remains Stopped/Disabled. The broad SSH allow rule and the scoped
+  rules were present. The ESXi endpoint returned 8.0.3 build 24674464 and
+  vCenter recorded exit from maintenance mode. Firmware version was unverified.
+- Live backup verification was unavailable during the round because SSH
+  to Veeam timed out. No servicing, power, firewall or policy change made.
+
+### 19:20 CET Recheck And System File Cleanup
+
+- Both SSH aliases still work. BDC boot time was unchanged, core domain
+  and security services were running, and C: was Healthy with 65.92 GiB
+  free. No SMB handles, type-10 sessions, active servicing workers or
+  FormatOps tasks appeared at preflight. CBS, WU and rename markers were
+  clear. Veeam still timed out before authentication.
+- The operator requested Cleanmgr with system files. Use a one-shot SYSTEM
+  task and a temporary profile with Update Cleanup, Delivery Optimization
+  Files and Temporary Setup Files selected. These categories target
+  superseded update components and Windows temporary caches. User data,
+  application data and rollback/diagnostic categories are excluded.
+  The preset enumerates all drives. BDC has one mounted data volume, C:.
+  No restart is part of the task.
+- Started `FormatOps-CleanMgr-20261228-BDC` with `/sagerun:1228` at
+  19:21:21 CET. At 19:33:05, the task still reported Running (0x41301);
+  Cleanmgr, DismHost, TiWorker and TrustedInstaller were still present.
+  C: free space was 66.00 GiB versus 65.92 GiB at launch (+79.2 MiB);
+  this interim difference does not establish completed cleanup. CBS,
+  WU and rename markers were clear at 19:30:49, and the six checked
+  domain services were Running. At 19:33, SYSVOL/NETLOGON were present
+  and all five inbound replication contexts still reported zero failures.
+- Do not launch a duplicate or interrupt Windows servicing. At the next
+  check, verify the task exit result, free space and reboot markers.
+  Once it has exited and no Cleanmgr remains, remove only this task and
+  the three `StateFlags1228` properties added for this run.
+
+### 19:39 CET Cleanup Recheck
+
+- The existing task still reported Running (0x41301) at 19:39:26 CET.
+  Process CPU counters were unchanged across checks, and CBS had last
+  logged at 19:22:50. The task has a two-hour execution limit. No second
+  cleanup was started and no processes were stopped.
+- C: stayed Healthy with 66.00 GiB free. CBS, WU and pending-file-rename
+  markers stayed clear. Five inbound replication contexts still
+  reported zero failures. Cleanup completion and task/profile removal
+  remain pending.
+
+### 19:51 CET BDC Status Check
+
+- The original task still reported Running (0x41301) at 19:51:09 CET,
+  30 minutes after launch. Cleanmgr and its servicing processes remained
+  present with unchanged CPU counters; CBS last wrote at 19:22:50.
+  No duplicate or process termination. The two-hour task limit falls
+  at about 21:21 CET; check the exit result before removing the preset.
+- C: stayed Healthy with 66.01 GiB free, the six checked domain services
+  were Running, and inbound replication had zero failures across five
+  contexts. CBS, WU and pending-file-rename markers were clear.
+
+### 19:56 CET BDC Cleanup Progress
+
+- At 19:56:47 CET the same task still reported Running (0x41301).
+  CBS logged again at 19:54:56 and the TiWorker CPU counter increased
+  since 19:51. C: stayed Healthy with 66.26 GiB free, about 344 MiB
+  above the launch baseline. The task has not returned a final result.
+- At the 19:56 health check all six domain services were Running,
+  SYSVOL and NETLOGON were present, and all five inbound replication
+  contexts reported zero failures. CBS, WU and pending-file-rename
+  markers were clear. No task, service or configuration change.
+- At 20:07:51 CET the same task was still Running (0x41301), with the
+  four sampled process CPU counters unchanged and no CBS log writes
+  after 19:54:56. C: was Healthy with 66.27 GiB free (+349 MiB net
+  since launch). Domain services, both shares and all five replication
+  contexts still passed. All three restart markers stayed clear.

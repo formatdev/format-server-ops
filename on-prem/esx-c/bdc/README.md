@@ -2,9 +2,11 @@
 
 Starter runbook for the `BDC` VM on ESX-C.
 
-Last updated: 2026-12-12
+Last updated: 2026-12-28
 
 ## Known State
+
+- Current maintenance: see [December 28 post-restart verification](maintenance-log.md#2026-12-28---post-restart-verification). Both SSH aliases, domain controller health and inbound replication passed. No Windows software update was offered and the restart markers cleared. Targeted system-file cleanup was still running at the last check.
 
 - VM name in vCenter: `BDC`
 - Expected Windows hostname: `BDC`
@@ -14,7 +16,7 @@ Last updated: 2026-12-12
 - Expected SSH identity: `~/.ssh/windows-admin_ed25519`
 - Role: confirmed backup domain controller and DNS server for `format.lu`; domain-critical.
 - Verified live state: confirmed backup domain controller for `format.lu` on 2026-04-18.
-- Current maintenance: see [December 12 inspection](maintenance-log.md#2026-12-12---maintenance-and-update-inspection). Both SSH aliases and five focused DC checks pass, as do all five PDC inbound replication contexts. C: 59.92 GiB free. Broad SSH remains enabled.
+- Previous round: see [December 12 inspection](maintenance-log.md#2026-12-12---maintenance-and-update-inspection). Both SSH aliases and five focused DC checks pass, as do all five PDC inbound replication contexts. C: 59.92 GiB free. Broad SSH remains enabled.
 - November 29 baseline follows. See the December 12 log for current servicing, backup and event findings.
 - Boot November 15 14:20:43 CET, build 20348.5870. Fresh scan offered zero updates; KB5131089/KB5131090 remain installed November 14. CBS/WU flags clear. C: 63.41/89.40 GiB free/total; disk and volume Healthy.
 - Both aliases work as the same domain administrator. Five focused DC tests, SYSVOL/NETLOGON and all five inbound replication contexts pass. PDC time and 11 VSS writers healthy.

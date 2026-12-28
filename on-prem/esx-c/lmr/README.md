@@ -2,9 +2,11 @@
 
 Starter runbook for the `LMR` VM on ESX-C.
 
-Last updated: 2026-12-12
+Last updated: 2026-12-28
 
 ## Known State
+
+- Current maintenance: see [December 28 post-restart verification](maintenance-log.md#2026-12-28---post-restart-verification). Elevated Disk Cleanup finished; C: and D: were Healthy, and SQL Server, MySQL and ESET were Running. SSH access, Windows Update and SQL archive checks remain follow-ups.
 
 - VM name in vCenter: `LMR`
 - Expected Windows hostname: `LMR`
@@ -14,7 +16,7 @@ Last updated: 2026-12-12
 - Expected SSH identity: `~/.ssh/windows-admin_ed25519`
 - Role: production format.lu member server hosting IMOSSQL2019 and MySQL_CSF2_Master.
 - Verified live state: confirmed domain-joined Windows member server on 2026-04-18.
-- Current maintenance: see [December 12 inspection](maintenance-log.md#2026-12-12---maintenance-and-update-inspection). SQL/MySQL and both SSH aliases work. C: 20.74 GiB free. The October archive remains absent from its recorded location and certificate warnings persist.
+- Previous round: see [December 12 inspection](maintenance-log.md#2026-12-12---maintenance-and-update-inspection). SQL/MySQL and both SSH aliases work. C: 20.74 GiB free. The October archive remains absent from its recorded location and certificate warnings persist.
 - November 29 baseline follows. See the December 12 log for current servicing, backup and event findings.
 - Boot November 15 14:20:49 CET, build 20348.5870. Fresh scan offered zero updates; CBS/WU flags clear. SQL/MySQL are Running/Automatic. C: 25.77/119.40 GiB free/total; D: 894.08/1023.99 GiB, both Healthy/Online.
 - Local/domain SSH, domain SID lookup and secure-channel test now pass, superseding November 15's failed domain SSH. Recovery sequence was not observed; RPC endpoint authentication remains 1 and no permanent policy correction was tested. WinRM remains Stopped/Disabled.

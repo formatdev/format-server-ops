@@ -1555,3 +1555,55 @@ Separate final domain-authentication finding:
   Success December 11 16:44:01. Last verifiable NAS4 task Success is
   November 28 02:27:42. Later NAS4 coverage is unverified.
 - No install, reboot, cleanup, restore, certificate or policy change.
+
+## 2026-12-28 - Post-Restart Verification
+
+- vCenter recorded LMR power-on starting at 19:11:25 CET after the operator's
+  restart. The guest summary showed Powered On, VMware Tools running and
+  its expected IPv4 address. RDP and SMB ports responded from BDC.
+- Both SSH aliases timed out before authentication over the VPN. TCP 22
+  also timed out when probed from BDC. Read-only Windows management
+  via CIM/DCOM from the BDC SSH session returned access denied.
+- Windows Update, SQL/MySQL, local and domain sign-in, service state,
+  disk/VSS health, certificates, pending rename state and October SQL
+  archive custody remain unverified after this restart. December 12 is
+  the prior baseline.
+- Veeam SSH timed out during this check. Fresh backup and restore-point
+  evidence remains pending. No power, servicing, access or data change made.
+
+### Remote Desktop Recheck And System File Scan
+
+- The saved Windows App connection reached the administrative desktop.
+  Over the VPN, both SSH aliases still timed out before authentication.
+  The client's 192.168.113.3 address is outside the documented
+  192.168.113.2 and 192.168.1.73 SSH allowlist; no rule was changed.
+- C: 27.66/119.40 GiB free/total and D: 893.85/1023.99 GiB, both Healthy.
+  No Cleanmgr, CBS, Windows Installer or DISM worker was visible at
+  preflight.
+- Elevated Cleanmgr scanned C: only. Windows Update Cleanup and
+  Temporary Setup Files were not listed. Only Delivery Optimization
+  Files (320 KB estimated) was left selected. No deletion started;
+  D:, SQL backups, drivers, diagnostic data and the Recycle Bin were excluded.
+- No reboot or update install. The current update scan, restart markers,
+  application checks and backup evidence are not established by this pass.
+
+### 19:38 CET Cleanup Retry
+
+- The operator requested a broader Disk Cleanup pass. The elevated C:
+  dialog was still open, but the Remote Desktop app switched to
+  another active session before cleanup could be submitted. The domain
+  SSH retry timed out from the same VPN address. No deletion started.
+
+### 19:48 CET Cleanup And Post-Check
+
+- Resumed the saved Remote Desktop session. Elevated Cleanmgr ran on C:
+  with Delivery Optimization Files, Temporary files, and Thumbnails
+  selected (126 MB estimated). D:, SQL backups, user files, the Recycle
+  Bin, driver packages and diagnostic data were not targeted.
+- By 19:50, Cleanmgr had closed without a visible error. C: went from
+  27.66 to 27.68 GiB free (+0.02 GiB net); D: remained 893.85 GiB free
+  to the displayed precision. Both volumes reported Healthy/OK.
+- IMOS SQL Server, SQL Full-text Filter Daemon Launcher, MySQL, ESET
+  and sshd were Running; WinRM was Stopped. This was a service-state
+  check, not a database transaction or an SSH sign-in test. No reboot
+  or update install.

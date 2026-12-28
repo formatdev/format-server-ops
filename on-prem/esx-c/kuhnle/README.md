@@ -2,9 +2,11 @@
 
 Starter runbook for the `Kuhnle` VM on ESX-C.
 
-Last updated: 2026-12-12
+Last updated: 2026-12-28
 
 ## Known State
+
+- Current maintenance: see [December 28 post-restart verification](maintenance-log.md#2026-12-28---post-restart-verification). Elevated Disk Cleanup finished; C: and D: were Healthy, and SQLBase and ESET were Running. SSH access, Windows Update and the WatchGuard/ESET issue remain follow-ups.
 
 - VM name in vCenter: `Kuhnle`
 - Expected Windows hostname: `Kuhnle`
@@ -14,7 +16,7 @@ Last updated: 2026-12-12
 - Expected SSH identity: `~/.ssh/windows-admin_ed25519`
 - Role: production Windows member server for format.lu; SQLBase_SERVER1 is Running/Automatic.
 - Verified live state: confirmed domain-joined Windows member server on 2026-04-18.
-- Current maintenance: see [December 12 inspection](maintenance-log.md#2026-12-12---maintenance-and-update-inspection). SQLBase and both SSH aliases work. C: 16.25 GiB free. WatchGuard's third-party uninstall task logs ESET removal activity aligned with MSI error 5004. ESET remains running.
+- Previous round: see [December 12 inspection](maintenance-log.md#2026-12-12---maintenance-and-update-inspection). SQLBase and both SSH aliases work. C: 16.25 GiB free. WatchGuard's third-party uninstall task logs ESET removal activity aligned with MSI error 5004. ESET remains running.
 - November 29 baseline follows. See the December 12 log for current servicing, backup and event findings.
 - Boot November 15 14:20:50 CET, build 20348.5870. Fresh scan offered zero updates; CBS/WU flags clear. C: 19.89/49.37 GiB free/total; D: 33.68/49.98 GiB, both Healthy.
 - SQLBase, local/domain SSH, SID lookup and secure-channel test now pass. This supersedes November 15's access failure; the recovery sequence was not observed. RPC endpoint authentication remains 1; no durable policy correction or further restart recovery was tested.

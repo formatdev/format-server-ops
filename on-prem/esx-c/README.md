@@ -2,7 +2,7 @@
 
 Runbooks for the on-prem VMware host `ESX-C`.
 
-Last updated: 2026-12-12
+Last updated: 2026-12-28
 
 ## Current VM Inventory
 
@@ -15,6 +15,35 @@ Known Windows VMs currently assigned to ESX-C:
 | `LMR` | [lmr](lmr/README.md) | `win-lmr`, `winad-lmr` | Production `format.lu` member server hosting `IMOSSQL2019` and `MySQL_CSF2_Master`. |
 
 ## Latest Maintenance Status
+
+### December 28, 2026
+
+The operator restarted ESX-C and its three guests. vCenter recorded the
+host leaving maintenance mode at 19:11:03 CET, then completed power-on
+tasks for BDC, Kuhnle and LMR. The ESXi management endpoint reports
+8.0.3 build 24674464. Host SSH refused the connection and firmware
+version was unverified.
+
+- **BDC** booted at 19:11:25 and passed service, VSS, time and inbound
+  replication checks. Both SSH aliases worked. A fresh Windows Update
+  scan offered zero applicable non-hidden software updates. CBS, WU and
+  pending-file-rename markers were clear. Targeted Cleanmgr started at
+  19:21 CET and still reported Running at 20:07. Windows servicing
+  last advanced at 19:54, and C: had 66.27 GiB free.
+  No second cleanup was started.
+- **Kuhnle and LMR** show VMware Tools running and their expected IPs.
+  Elevated Cleanmgr finished on C: via Remote Desktop, using Windows
+  temporary files, thumbnails, and Delivery Optimization Files. Net C:
+  free-space gains were about 0.24 GiB on Kuhnle and 0.02 GiB on LMR.
+  C: and D: were Healthy on both. SQLBase on Kuhnle, SQL Server and
+  MySQL on LMR, and ESET and sshd on both were Running. WinRM was Stopped
+  on both. The earlier VPN SSH attempts timed out from 192.168.113.3,
+  outside the documented guest scopes. Windows Update, workload-level
+  database checks and the ESET/SQL archive follow-ups are pending.
+
+Veeam SSH also timed out during verification, so current backup coverage
+is unverified. The December 12 findings below remain historical. No
+reboot, update install, firewall, access or policy change was made.
 
 ### December 12, 2026
 
