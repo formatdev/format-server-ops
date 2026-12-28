@@ -9,9 +9,9 @@ This database backs multiple applications. Treat updates, repairs, and restarts 
 - service: shared MariaDB
 - server: `hetzner-cloud-1`
 - Docker service: `database-1_db`
-- current live image: `mariadb:11.8.9`
-- current observed digest (2026-11-15): `sha256:d36f18d65a0459510b8b0f643b226a6d299e3206486e2b64ff20754a6d291707`
-- observed MariaDB version: `11.8.9-MariaDB`
+- current live image: `mariadb:11.8.10`
+- current observed digest (2026-12-28): `sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8`
+- observed MariaDB version: `11.8.10-MariaDB`
 - upgrade environment: `MARIADB_AUTO_UPGRADE=1`
 - data bind mount: `/data/databases/db_1:/var/lib/mysql`
 - Traefik route: none
@@ -38,7 +38,7 @@ System schemas:
 
 ## Version Policy
 
-The current production line is `mariadb:11.8`, which is an active LTS line. On `2026-04-18`, the running server was upgraded from MariaDB `11.4.10` to `11.8.6`; it was patched to `11.8.8` on `2026-06-14` and to `11.8.9` on `2026-09-05`.
+The current production line is `mariadb:11.8`, which is an active LTS line. On `2026-04-18`, the running server was upgraded from MariaDB `11.4.10` to `11.8.6`; it was patched to `11.8.8` on `2026-06-14`, `11.8.9` on `2026-09-05`, and `11.8.10` on `2026-12-28`.
 
 Major LTS jumps should not be handled as routine twice-monthly patch bumps. Prefer:
 

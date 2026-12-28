@@ -1,5 +1,14 @@
 # Database 1 Maintenance Log
 
+## 2026-12-28 - MariaDB 11.8.10 Patch Upgrade
+
+- Upgraded only the shared `database-1_db` image, then synchronized the
+  pinned image in saved Portainer stack 1. No published ports changed.
+- Verified a locked all-databases dump and a cold archive before starting the
+  new image. Table checks passed before and after (412 OK), and both Chargy
+  instances and NoLimits queried the new database successfully.
+- [Host rollout and rollback artifacts](../_host/maintenance-2026-12-28.md#approved-reboot-and-sequential-rollout).
+
 ## 2026-10-31 - End-Of-Month Maintenance
 
 - MariaDB remains `11.8.9`; refreshed image digest is

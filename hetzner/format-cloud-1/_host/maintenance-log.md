@@ -1192,6 +1192,21 @@ Follow-up:
 - No redeploy or restart. All six tasks stayed at 1/1 with unchanged container
   IDs; web and MySQL remained healthy, and `/up` and `/login` returned HTTP 200.
 
+## 2026-12-28 - Host updates and stack inspection
+
+- Installed `sudo` and the `6.8.0-163-generic` kernel with no package removals,
+  daemon restart or container replacement. The host initially stayed on
+  `6.8.0-155-generic` pending the controlled reboot below.
+- All 24 Swarm services remained at 1/1. Duplicati's December 28 Synology
+  run succeeded without warnings and included the fresh MariaDB and PePs dumps
+  and Portainer archive. See [round details](maintenance-2026-12-28.md) for
+  the backup checks and candidate stack upgrades.
+- After approval, rebooted into `6.8.0-163-generic` at 21:09 UTC and verified
+  all 24 services. Then upgraded PePs MySQL to `8.4.13.1`, Vaultwarden to
+  `1.38.0`, and shared MariaDB to `11.8.10`, in that order. Verified each
+  workload, synchronized the saved Portainer image pins, and repeated the
+  service and route checks. No reboot remains pending.
+
 ## Maintenance Template
 
 Date:

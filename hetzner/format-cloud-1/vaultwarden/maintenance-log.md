@@ -1,5 +1,14 @@
 # Vaultwarden Maintenance Log
 
+## 2026-12-28 - Vaultwarden 1.38.0 Security Upgrade
+
+- Verified a cold data archive, deployed the pinned upstream `1.38.0` image,
+  and synchronized saved Portainer stack 11. Web Vault is `2026.11.5`.
+- SQLite `quick_check`, key table counts, disabled signup and hashed admin
+  configuration passed. Origin and public routes recovered. The operator
+  confirmed authenticated login and client sync after the upgrade.
+- [Host rollout and rollback artifacts](../_host/maintenance-2026-12-28.md#approved-reboot-and-sequential-rollout).
+
 ## 2026-10-31 - End-Of-Month Maintenance
 
 - `1.37.4` remains latest upstream; no image bump. Service recovered after
