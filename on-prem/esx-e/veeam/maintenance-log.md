@@ -1750,3 +1750,18 @@ Read-only ESX-E/Veeam discovery from approximately 08:40 Europe/Luxembourg. No j
 - No copy settings were changed or jobs started by Codex. The resumed session has not yet been verified complete. Confirm fresh restore points for all ten VMs on NAS4, then perform a separately approved test restore before treating NAS4 recovery as verified.
 - Follow-up at 09:29: the worker identified `Backup Job to ESXE` as its source and `Backup Repository On NAS4` as its destination, and queued all ten VMs. It logged restore-point creation for PDC at 09:05, Easyjob3 at 09:13, Tim at 09:19, and Admin at 09:23. The selected source points date from November 30 to December 1; creation events on December 12 do not establish that the latest primary backup has been copied. The job still had no terminal result, and Veeam recorded recovery-point age warnings during catch-up.
 - The operator started a separate Easyjob3-only replication retry at 08:51. The replication log confirms Retry mode and one VM; no completion was recorded by 09:29. The Easyjob3 NAS4 point above belongs to the copy session, not the replication retry.
+
+## 2026-12-28 - Maintenance Blocked: Veeam Powered Off
+
+- The ESX-E management endpoint responded and reported ESXi 8.0.3 build `24674464`. The authenticated vSphere summary showed Veeam on ESX-E (`192.168.5.205`) as Powered Off, with VMware Tools not running. Guest access to `192.168.90.10` was unavailable.
+- Guest health, updates, primary backups, NAS4 copy completion, and replication could not be checked. The requested Disk Cleanup with system files was not launched. No VM power action, update, cleanup, or job change was performed.
+- After the operator confirms the VM can be brought online, check for active Veeam jobs before launching elevated Disk Cleanup on `C:` only. Leave `E:` and all backup data untouched.
+
+## 2026-12-28 - Veeam Online and C: System Cleanup Scan
+
+- vSphere recorded a successful Veeam power-on at `19:31:56` Europe/Luxembourg. The VM was already on when rechecked, with VMware Tools running and guest IP `192.168.90.10`. No second power action was issued.
+- SSH timed out over the VPN. WinRM responded at the TCP level; the saved Remote Desktop connection provided authenticated access as local `VEEAM\Administrator`. No access policy changed.
+- At about `19:39`, the Veeam console (build `13.2.0.193`) showed all three jobs Stopped with last result Success: primary backup and NAS4 copy each last ran two days earlier; replication last ran about three hours earlier. The primary job is next scheduled for December 28 at `22:00`, replication for December 29 at `09:00`, and NAS4 copy runs as new restore points appear. These are job-level results, not per-VM restore-point or restore-test verification.
+- Launched Windows Disk Cleanup and selected `C:` both initially and again after clicking **Clean up system files**. No files had been deleted at the time of the scan. No updates, additional restart, job changes, or repository maintenance were performed; `E:` was not selected.
+- The elevated scan estimated up to 5.89 GB. Left the dialog open with 4.18 GB selected, mostly Temporary files (4.17 GB), and excluded Windows Update Cleanup (1.62 GB), device driver packages (77.4 MB), Windows upgrade logs, and the Recycle Bin. Pending confirmation to delete; no space reclaimed yet.
+- The operator subsequently confirmed deletion of the selected files on `C:` only. Windows App kept switching to other sessions, so the active Veeam dialog could not be verified and deletion was not started. No space reclamation was verified.
