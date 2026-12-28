@@ -910,6 +910,13 @@ Maintainer: Codex with Peter
   PDC certificate-revocation/signing/bypass-IO warnings and inactive System Guard
   Secure Launch remain separate follow-ups, not changed by snapshot removal.
 
+## 2026-12-28 - SQL Server Version Check
+
+Maintainer: Codex with Peter
+
+- Checked Easyjob3 in the unlocked Windows App session after SSH from the Mac timed out. The latest SQL startup records (December 17 at 17:55 local) report SQL Server 2019 Standard, build `15.0.4520.7` (CU32 + GDR, `KB5136060`) for APSAL, CLOUDDEMAT, DATAGATE, EASYJOB6, PLANNINGPME, and PNT.
+- All six corresponding Windows services were running at the time of the check. The legacy TIDEPRO and default MSSQLSERVER services were stopped and left untouched. The version evidence came from the SQL startup records, not a live SQL query. No database health check, update, or service change was performed.
+
 ## Maintenance Template
 
 Date:

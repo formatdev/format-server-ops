@@ -810,6 +810,13 @@ Maintainer: Codex with Peter
 - Bounded recent event inspection still finds recurring transport Watson 4999 reports for System.InvalidOperationException and DKIM async-resume 1057 events. Fresh delivery and empty sampled queues show no current blockage; these warnings are not claimed resolved. No agent disablement, DLL replacement, transport restart, trust reset or policy change was attempted.
 - Backups were operator-confirmed for this round. No manual diagnostic cleanup, transaction-log deletion, backup-job change, mailbox/alias/DNS/certificate change, firewall/GPO change or reboot occurred. Runbook/log updated only; user confirmed retaining the existing task timing.
 
+## 2026-12-28 - Exchange Version Check
+
+Maintainer: Codex with Peter
+
+- Verified the installed `ExSetup.exe` in the Exchange `V15\Bin` folder directly on Exchange3 through Windows App. Both product and file version are `15.02.2562.058`, matching Exchange Server Subscription Edition RTM with the December security update. CU1 is not installed.
+- Both SSH aliases timed out from the Mac; the OWA sign-in page returned HTTP 200 over HTTPS. This was a build check, not a mail-flow or database health test. No server changes were made.
+
 ## Maintenance Template
 
 Date:
