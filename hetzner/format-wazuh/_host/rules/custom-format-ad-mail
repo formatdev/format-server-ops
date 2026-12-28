@@ -1,0 +1,74 @@
+#!/usr/bin/python3
+"""Queue a single Wazuh privileged-group alert in the local mail relay."""
+
+import json
+import subprocess
+import sys
+import syslog
+from email.headerregistry import Address
+from email.message import EmailMessage
+from email.utils import formatdate, make_msgid
+from pathlib import Path
+
+
+CONFIG = Path("/var/ossec/etc/format-ad-mail.json")
+RULE_ID = "110310"
+RULE_GROUP = "format_ad_privileged_group"
+
+
+def is_privileged(alert):
+    rule = alert.get("rule", {})
+    groups = rule.get("groups")
+    return str(rule.get("id")) == RULE_ID and isinstance(groups, list) and RULE_GROUP in groups
+
+
+def make_message(alert, sender, recipient, *, test=False):
+    win = alert["data"]["win"]
+    system = win["system"]
+    event = win["eventdata"]
+
+    msg = EmailMessage()
+    msg["From"] = Address(display_name="Format Wazuh", addr_spec=sender)
+    msg["To"] = Address(addr_spec=recipient)
+    subject = "[Wazuh] Privileged AD group change"
+    msg["Subject"] = f"[TEST] {subject}" if test else subject
+    msg["Date"] = formatdate(usegmt=True)
+    msg["Message-ID"] = make_msgid(domain=msg["From"].addresses[0].domain)
+    msg.set_content(
+        ("Synthetic delivery check only. No AD groups were changed.\n\n" if test else "")
+        + f"Time: {alert.get('timestamp', '-')}\n"
+        f"Controller: {system['computer']}\n"
+        f"Windows event / record: {system['eventID']} / {system.get('eventRecordID', '-')}\n"
+        f"Group: {event['targetUserName']} ({event['targetSid']})\n"
+        f"Actor: {event.get('subjectUserName', '-')}\n"
+        f"Member SID: {event.get('memberSid', '-')}\n"
+        f'Find this alert in Wazuh: rule.id: "{RULE_ID}"\n'
+    )
+    return msg
+
+
+def main(alert_path, *, test=False):
+    alert = json.loads(Path(alert_path).read_text(encoding="utf-8"))
+    if not is_privileged(alert):
+        return
+    config = json.loads(CONFIG.read_text(encoding="utf-8"))
+    sender, recipient = config["sender"], config["recipient"]
+    msg = make_message(alert, sender, recipient, test=test)
+    subprocess.run(
+        ["/usr/sbin/sendmail", "-i", "-N", "never", "-f", sender, "--", recipient],
+        input=msg.as_bytes(),
+        check=True,
+        capture_output=True,
+        timeout=15,
+    )
+    syslog.syslog(syslog.LOG_INFO, f"Queued rule {RULE_ID} message {msg['Message-ID']}")
+    return str(msg["Message-ID"])
+
+
+if __name__ == "__main__":
+    syslog.openlog("wazuh-format-ad-mail")
+    try:
+        main(sys.argv[1])
+    except (IndexError, KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError) as exc:
+        syslog.syslog(syslog.LOG_ERR, f"Unable to queue alert ({type(exc).__name__})")
+        sys.exit(1)
