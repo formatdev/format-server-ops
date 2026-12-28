@@ -6,6 +6,190 @@ Wazuh health checks, and reboot decisions for `format-wazuh`.
 Do not record passwords, API tokens, backup passwords, registry credentials,
 certificate private keys, enrollment secrets, or other secrets here.
 
+## 2026-12-28 - Ubuntu Security Updates And Wazuh 4.14.12
+
+Scope: `format-wazuh` only. Confirmed the SSH alias and live hostname,
+Ubuntu 24.04.5 LTS, the package/systemd deployment, and the indexer data bind
+mount. No changes to firewall, endpoints, retention, AD, or mail routing.
+
+### Ubuntu And Reboot
+
+- Installed Sudo `1.9.15p5-3ubuntu5.24.04.6`
+  ([USN-9928-1](https://ubuntu.com/security/notices/USN-9928-1)) from the
+  configured mirror. Installed curl and both libcurl variants
+  `8.5.0-2ubuntu10.18`
+  ([USN-9929-1](https://ubuntu.com/security/notices/USN-9929-1)) from a
+  one-shot, signature-verified Canonical Noble security source because the
+  Hetzner mirror lagged. No persistent APT source change.
+- Staged kernel `6.8.0-163-generic` and matching `linux-libc-dev`
+  ([USN-9900-1](https://ubuntu.com/security/notices/USN-9900-1)). The
+  metapackage required the new image and modules, which were the only new
+  packages. Verified initramfs and the GRUB entry; kept the previous kernel.
+- The kernel before reboot was `6.8.0-155-generic`. The updated libc packages
+  ([USN-9923-1](https://ubuntu.com/security/notices/USN-9923-1)) were already
+  on disk, with a reboot marker from December 25. The reboot was pending
+  at the end of the package upgrade; see the separately approved reboot below.
+- Matched the fixed binary/source versions in 20 published Noble notices
+  from December 19 through 28. No remaining installed-package version gaps
+  in those matches after upgrading. This does not cover bundled software
+  or certify that the running kernel has the staged fixes.
+
+### Wazuh Upgrade
+
+- Verified the root-only configuration archive
+  `/root/wazuh-maintenance-20261228-U1P5rH/config-before.tgz` and exported
+  the live OpenSearch security configuration. Neither is an index-data
+  backup. No current index snapshot repository or verified restore was
+  found; the historical August 2025 archive was not modified.
+- Followed the [Wazuh 4.14 upgrade guide](https://documentation.wazuh.com/4.14/upgrade-guide/upgrading-central-components.html).
+  Verified the existing Filebeat module archive and live alert template
+  match the 4.14.12 assets. Preserved the indexer's custom 3 GiB heap.
+- Upgraded manager, indexer and dashboard to
+  [4.14.12](https://documentation.wazuh.com/current/release-notes/release-4-14-12.html)
+  (`4.14.12-1` packages), including manager hardening and dependency fixes.
+  Filebeat remained `7.10.2-2`. Temporarily limited shard allocation to
+  primaries, flushed with no failed shards, upgraded the indexer first,
+  and restored the original allocation settings before starting ingestion.
+  The manager's analysis configuration test passed. Service interruption
+  was approximately 21:05-21:12 UTC.
+- Verified OpenSearch `2.19.8` and Security plugin `2.19.8.0`, which
+  include the fixes tracked under
+  [GHSA-qgf2-2v5x-g775](https://github.com/opensearch-project/security/security/advisories/GHSA-qgf2-2v5x-g775)
+  and [GHSA-94rx-w76m-99pj](https://github.com/opensearch-project/security/security/advisories/GHSA-94rx-w76m-99pj).
+  Bundled Temurin `21.0.13.1` includes the
+  [October trust-store fix](https://adoptium.net/news/2026/10/temurin-october-2026-emudhra/).
+  The comparison of pre/post live indexer security exports found no changes.
+- **Still open:** The running dashboard is still on bundled Node.js
+  `22.23.4`, short of the
+  [December security release](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)
+  `22.24.0`. Public 443 negotiated HTTP/1.1; this does not establish that
+  all December issues are inapplicable. Track a vendor package and consider
+  restricting dashboard access to trusted admin networks without affecting
+  agent ingestion on TCP 1514. No firewall change was made.
+
+### Verification
+
+- All four Wazuh services, UFW and Fail2ban active. No failed units, dpkg
+  audit output, pending APT upgrades or package removals. Dashboard returned
+  302; unauthenticated API/indexer requests returned 401. Filebeat output
+  and TLS verification passed. Public IPv4 TCP 1514 reachable and 1515
+  timed out.
+- All 415 primaries active with 31 unassigned single-node replicas and no
+  pending or in-progress shard work. Verified new indexed alerts from BDC,
+  PDC and Exchange3 after the services restarted. All 90 alert indices
+  retain their 90-day policy without failures; the local retention job ran
+  successfully. All four historical November routine group-change alerts
+  remain searchable.
+- All nine server agents and Mac `043 MBP-PCZ` (agent `4.14.11`) active.
+  Roster at verification: 14 remote agents active and 21 disconnected,
+  none never connected. Revoked agent 045 remains absent.
+- Manager configuration, agent keys, enrollment password, rule 110310,
+  firewall and Filebeat configuration matched their pre-upgrade checksums.
+  Wazuh email remains off and Postfix stopped/disabled.
+- The vulnerability feed used about 11 GiB of temporary space during
+  refresh. Decompression and scanner startup completed at 21:14:33 UTC,
+  and Wazuh cleared the temporary files. Post-upgrade root usage 65% (26 GiB
+  available); indexer volume usage 42% (44 GiB available).
+
+### Approved Reboot
+
+- Peter approved the reboot. Requested it at 21:17:12 UTC; the new boot
+  started at 21:17:25 UTC. Verified SSH recovery, a changed boot ID, the
+  running kernel `6.8.0-163-generic`, and the cleared reboot marker. No
+  failed systemd units, boot journal errors or dpkg audit findings.
+- Manager, indexer, dashboard and Filebeat recovered on Wazuh 4.14.12.
+  Filebeat output/TLS passed, the dashboard returned 302 after index
+  warm-up, and unauthenticated API/indexer probes returned 401.
+  The indexer bind mount was in place. All 415 primaries recovered, with
+  31 unassigned single-node replicas and no shard work pending.
+- Verified searchable alerts timestamped after boot from BDC (21:19:41
+  UTC), PDC (21:19:09 UTC) and Exchange3 (21:19:44 UTC). All nine server
+  agents and Mac 043 active; final roster 13 active remote agents and 22
+  disconnected. All 90 indices retained their 90-day policy without
+  failures; the four historical routine AD test events remained searchable.
+- The vulnerability scanner started, the local retention timer was active,
+  and protected configuration checksums matched. Public IPv4 TCP 1514
+  remained reachable and 1515 timed out. No changes to firewall, enrollment,
+  rule 110310 or mail. Final root usage 64% (26 GiB available); index volume
+  usage 42% (44 GiB available).
+
+## 2026-12-18 - CVE Review And Ubuntu Security Updates
+
+Scope: `format-wazuh` only. No endpoint, enrollment, firewall, retention,
+AD, or alert mail changes.
+
+### Applied Or Already Fixed
+
+- Ubuntu 24.04.5 LTS; live kernel `6.8.0-155-generic` matches the fixed
+  generic build `6.8.0-155.155` in [USN-9768-1](https://ubuntu.com/security/notices/USN-9768-1).
+- Installed seven security updates directly from Canonical's signed
+  Noble security repository: curl and both installed libcurl variants
+  to `8.5.0-2ubuntu10.17` ([USN-9886-1](https://ubuntu.com/security/notices/USN-9886-1)),
+  and Perl plus its installed base/modules/library packages to
+  `5.38.2-3.2ubuntu0.9` ([USN-9884-1](https://ubuntu.com/security/notices/USN-9884-1)).
+  These builds had not yet reached the configured Hetzner mirror. The
+  one-shot APT source used the Ubuntu archive keyring; no persistent source
+  or signature policy was changed.
+- Applied the 14 now-eligible updates from the normal sources (GnuPG
+  family, Landscape and tmux). No additions or removals. Final APT
+  simulation reported no outstanding upgrades. Matched 278 published
+  December 1-18 Noble notices against installed binary and source package
+  names and fixed versions after updating; no remaining gaps in those
+  matches. This does not cover unpublished fixes or bundled runtimes.
+- Wazuh manager, dashboard and indexer remain on `4.14.11-1`; Filebeat
+  remains `7.10.2-2`. Recent Wazuh advisories
+  [GHSA-prv5-356m-qgq3](https://github.com/wazuh/wazuh/security/advisories/GHSA-prv5-356m-qgq3),
+  [GHSA-h457-3f3g-8f79](https://github.com/wazuh/wazuh/security/advisories/GHSA-h457-3f3g-8f79),
+  [GHSA-4v7x-g9q3-j6w2](https://github.com/wazuh/wazuh/security/advisories/GHSA-4v7x-g9q3-j6w2)
+  and [GHSA-qj85-fhjg-c6jw](https://github.com/wazuh/wazuh/security/advisories/GHSA-qj85-fhjg-c6jw)
+  list manager fixes in 4.14.10. The running 4.14.11 manager is newer.
+
+### Bundled Components To Track
+
+- **Dashboard Node.js:** The running bundled binary is `22.23.4`, older
+  than the [December Node.js security release](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)
+  `22.24.0`. The dashboard is public on TCP 443 and negotiated HTTP/1.1
+  when offered both protocols; this is not evidence that all December
+  advisories are inapplicable. Consider restricting 443 to trusted admin
+  networks while waiting for a vendor package; do not restrict agent
+  ingestion on 1514 as part of that change.
+- **Indexer:** OpenSearch `2.19.7` and Security plugin `2.19.7.0` match
+  upstream ranges for [GHSA-qgf2-2v5x-g775](https://github.com/opensearch-project/security/security/advisories/GHSA-qgf2-2v5x-g775)
+  and [GHSA-94rx-w76m-99pj](https://github.com/opensearch-project/security/security/advisories/GHSA-94rx-w76m-99pj).
+  They require specific document- or field-level restrictions. The indexer
+  listens on loopback only, and none of the 45 roles returned by the live
+  roles API had those restrictions configured. The bundled Temurin JDK
+  `21.0.12.1` also predates the [October trust-store fix](https://adoptium.net/news/2026/10/temurin-october-2026-emudhra/).
+  Track vendor package updates rather than replacing bundled binaries
+  or plugins in place.
+- The configured 4.x repository offered no newer central packages.
+  [4.14.12 RC2](https://github.com/wazuh/wazuh/releases/tag/v4.14.12-rc2)
+  is a prerelease, and [Wazuh 5.0](https://documentation.wazuh.com/current/release-notes/release-5-0-0.html)
+  is a separate deployment and data migration, not an in-place patch.
+  Validate the bundled versions of any candidate in staging.
+
+### Verification
+
+- Verified the root-only configuration archive at
+  `/root/wazuh-maintenance-20261218-9AVdW0/config-before.tgz` before updates.
+  This is not a full index-data backup. Manager config, agent keys,
+  enrollment password, rule 110310, firewall and Filebeat config matched the
+  baseline checksums after the updates.
+- Restarted idle PackageKit to clear its old libcurl mappings. Did not
+  restart the Wazuh services or reboot. No reboot marker or package audit
+  findings. UFW rules unchanged; public IPv4 ingestion port 1514 reachable
+  and enrollment port 1515 timed out.
+- Dashboard login redirect normal, Filebeat TLS/output passed, and fresh
+  indexed alerts from BDC, PDC and Exchange3 verified. All 411 primaries
+  active, 31 unassigned single-node replicas, no shard work pending.
+  All 90 indices retain their 90-day policy without failures, and the
+  local retention job ran successfully. All nine server agents active;
+  final remote roster 17 active and 18 disconnected. Mac `043 MBP-PCZ`
+  active on agent 4.14.11; no endpoint upgrades performed this round.
+  November routine AD group test alerts still searchable. VO credentials
+  still absent and alert mail off.
+- Root 66% used (25 GiB available); index volume 47% used (40 GiB available).
+
 ## 2026-12-12 - Ubuntu Updates And Wazuh Health Check
 
 - Confirmed SSH alias, hostname, public addresses, Ubuntu 24.04.5 LTS and

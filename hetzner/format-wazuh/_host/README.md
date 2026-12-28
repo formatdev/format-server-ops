@@ -3,11 +3,11 @@
 Runbook for maintaining the Hetzner VPS that hosts Wazuh for the Format
 environment.
 
-Last updated: 2026-12-12
+Last updated: 2026-12-28
 
 ## Current Verified State
 
-Last verified: 2026-12-12. See
+Last verified: 2026-12-28. See
 [maintenance-log.md](/Users/czibulapeter/Documents/GitHub/format-server-ops/hetzner/format-wazuh/_host/maintenance-log.md)
 for the inspection details.
 
@@ -17,8 +17,8 @@ for the inspection details.
 - Public IPv4: `116.203.114.188`
 - Public IPv6: `2a01:4f8:1c1c:9a62::1/64`
 - OS: Ubuntu 24.04.5 LTS
-- Running kernel: `6.8.0-155-generic`
-- Primary workload: Wazuh 4.14.11, package/systemd deployment
+- Running kernel: `6.8.0-163-generic`
+- Primary workload: Wazuh 4.14.12, package/systemd deployment
 - Active services: `wazuh-manager`, `wazuh-indexer`, `wazuh-dashboard`,
   `filebeat`
 - Recommended agent endpoint: `wazuh-agent.format.lu`
@@ -26,9 +26,12 @@ for the inspection details.
 - Portainer: not present by current deployment evidence
 - Wazuh indexer data: `/var/lib/wazuh-indexer`, bind-mounted from
   `/mnt/HC_Volume_104575658/wazuh-indexer`
-- Reboot state: approved reboot completed on 2026-12-12; no reboot marker
+- Reboot state: approved reboot completed on 2026-12-28. No reboot marker
   remains. Dashboard and post-reboot alert ingestion verified.
-- Remaining apt upgrades as of 2026-12-12: 14 deferred by Ubuntu phasing
+- Remaining apt upgrades as of 2026-12-28: none. Wazuh 4.14.12 updated
+  OpenSearch and Temurin; the dashboard still runs bundled Node.js
+  `22.23.4`. See the December 28 maintenance entry for the security review
+  and remaining dashboard exposure.
 - Public ingress: dashboard 443/tcp, agent events 1514/tcp, rate-limited SSH
   22/tcp. Enrollment 1515/tcp is blocked by UFW on IPv4 and IPv6.
 - Enrollment defense in depth: password required, automatic duplicate-agent
@@ -43,20 +46,20 @@ for the inspection details.
   `wazuh-local-alert-retention.timer`
 - Internal Wazuh log retention: 31 days through the existing
   `monitord.keep_log_days` setting
-- Storage after 2026-12-12 reboot: root 62% used and indexer data
-  volume 46% used
-- Full valid agent inventory: 14 remote agents active, 21 disconnected, none
+- Storage after 2026-12-28 reboot: root 64% used and indexer data volume 42% used
+- Full valid agent inventory: 13 remote agents active, 22 disconnected, none
   never connected; local manager active. All nine server agents were active.
 - Agent state: canonical Mac agent `043 MBP-PCZ` is active and reports
-  Wazuh 4.14.10. No endpoint software or VPN settings were changed in this
+  Wazuh 4.14.11. No endpoint software or VPN settings were changed in this
   round. The persistent VPN route exception is documented in the August 23 log.
 - Rule `110310` remains installed for privileged AD group changes. Email
   is still disabled, Postfix stopped/disabled, and VO sender setup pending;
   see [the alert runbook](rules/README.md). Routine changes remain searchable.
 - Configuration recovery copy: root-only
-  `/root/wazuh-maintenance-20261212-sIYiel/config-before.tgz`; this is not an
-  index-data backup. Prior incident evidence remains in the October 31
-  maintenance directory.
+  `/root/wazuh-maintenance-20261228-U1P5rH/config-before.tgz`; this is not
+  an index-data backup. Live indexer security settings were exported to
+  the same maintenance directory. Prior incident evidence remains in the
+  October 31 maintenance directory.
   Historical archive remains at
   `/root/wazuh-backup-2025-08-03.tar.gz`.
 
