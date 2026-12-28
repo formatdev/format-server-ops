@@ -6,6 +6,13 @@ Docker maintenance, and reboot decisions for `esst-cloud-4`.
 Do not record passwords, API tokens, backup passwords, registry credentials, or
 other secrets here.
 
+## 2026-12-12 - Duplicati EC4 Scheduled Follow-Up
+
+- Confirmed the first scheduled run after the Prometheus lock-file exclusion
+  (November 29, operation 221) and the December 11 run (operation 233) both
+  finished with Success and zero warnings/errors. The exact exclusion
+  remained present. No new configuration change or restore test.
+
 ## 2026-11-29 - Duplicati EC4 Prometheus Lock Exclusion
 
 - The November 20–28 scheduled runs each reported one locked-file warning

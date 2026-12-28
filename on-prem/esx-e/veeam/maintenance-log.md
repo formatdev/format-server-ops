@@ -1751,6 +1751,11 @@ Read-only ESX-E/Veeam discovery from approximately 08:40 Europe/Luxembourg. No j
 - Follow-up at 09:29: the worker identified `Backup Job to ESXE` as its source and `Backup Repository On NAS4` as its destination, and queued all ten VMs. It logged restore-point creation for PDC at 09:05, Easyjob3 at 09:13, Tim at 09:19, and Admin at 09:23. The selected source points date from November 30 to December 1; creation events on December 12 do not establish that the latest primary backup has been copied. The job still had no terminal result, and Veeam recorded recovery-point age warnings during catch-up.
 - The operator started a separate Easyjob3-only replication retry at 08:51. The replication log confirms Retry mode and one VM; no completion was recorded by 09:29. The Easyjob3 NAS4 point above belongs to the copy session, not the replication retry.
 
+## 2026-12-12 - Easyjob3 Replication Retry Verified
+
+- The operator reported a successful retry. Veeam logs confirm the targeted Easyjob3 replication retry completed at `11:43:15` Europe/Luxembourg, with one successful task and zero failures. This verifies recovery from the December 11 interruption for Easyjob3, not a new full ten-VM replication run or a failover test.
+- At the `15:09` read-only check, the latest service state listed replication as Success/Stopped, while the separate NAS4 copy was still Working and its job log continued to update. NAS4 completion and a test restore remain unverified. No operational change was made during this check.
+
 ## 2026-12-28 - Maintenance Blocked: Veeam Powered Off
 
 - The ESX-E management endpoint responded and reported ESXi 8.0.3 build `24674464`. The authenticated vSphere summary showed Veeam on ESX-E (`192.168.5.205`) as Powered Off, with VMware Tools not running. Guest access to `192.168.90.10` was unavailable.

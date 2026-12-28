@@ -2,7 +2,7 @@
 
 Runbook for the standalone Windows Veeam server VM on ESX-E.
 
-Last updated: 2026-10-31
+Last updated: 2026-12-12
 
 ## Known State
 
@@ -15,8 +15,34 @@ Last updated: 2026-10-31
 - Role: Veeam backup server
 - OS: Microsoft Windows Server 2022 Standard, build `20348`
 - VM platform: VMware virtual machine
-- Last boot observed: `2026-10-28 19:37:16`, verified during the October 31 maintenance round; Windows build `20348.5761`
-- Guest iSCSI discovery portals and sessions: zero on `2026-10-31`, after the approved October 10 removal of `192.168.1.208:3260`; no MSiSCSI event 113 was found after that removal
+- Last boot observed: `2026-12-11 18:12:28` Europe/Luxembourg, verified during the December 12 round; Windows build `20348.6019`
+- Guest iSCSI discovery portals and sessions: zero on `2026-12-12`, after the approved October 10 removal of `192.168.1.208:3260`
+
+## December 12 Maintenance Status
+
+- **NAS4 copy resumed; completion pending.** After the operator re-enabled the secondary destination on December 12, Veeam recreated the copy child and started it at `08:58:53`. Logs show existing target-chain reuse for sampled workloads. November 28 remains the last verified completed copy until this run finishes. Verify fresh points for all ten VMs and a test restore before closing the incident.
+- Primary retention is working at 100 points: one full plus 99 reverse increments. E: has 4.65 TB free (15.09%), up 1.58 TB net since November 29. The December 12 primary job completed 10/10 tasks successfully.
+- The December 11 replication was interrupted by a restart. The operator's targeted retry for Easyjob3 completed successfully on December 12 at `11:43:15`, one task successful and zero failed. No replica failover test was performed.
+- Veeam `13.2.0.193` and December Windows cumulative security update `KB5143584` are already installed. No reboot is pending. The only offered update is a VMware VMCI driver; it was not installed. Component-store analysis found two reclaimable packages; no cleanup was run.
+
+See the [December 12 maintenance log](maintenance-log.md#2026-12-12---mid-month-maintenance-inspection) for evidence and follow-ups.
+
+## November 29 Maintenance Status
+
+- Windows Update offers no pending updates. CBS and Windows Update reboot flags are clear; four pending deletion paths belong to Edge/Copilot updaters, not Windows servicing or Veeam. No reboot or queue edit was performed. Component-store analysis found zero reclaimable packages and did not recommend cleanup. Veeam `13.1.2.57` still matches the latest published build.
+- Latest primary backup, NAS4 copy, and replication each completed all 10 VM tasks. BDC and Lmr have explicit successful primary and copy task records, resolving the November 14 interruption for this observed cycle. The scheduled repository health check succeeded on November 28; no restore test was performed.
+- Primary retention was reduced from 120 to 100 restore points with operator approval. Veeam logged the saved setting at `18:22:05`. NAS4 copy settings were outside scope; subsequent log review found that Veeam removed the copy child during that save sequence (see December 12). Immediately after saving, E: had 3.064 TB free (9.953%), with one full and 119 reverse increments.
+- Services, disks, 12 VSS writers, gateway NTP, and scoped key-only SSH were healthy. The latest primary Warning includes low capacity, an unknown guest-ID message, and metadata-cache messages; copy and replication report Success. Do not carry the old SMTP diagnosis forward without new evidence.
+
+See the [November 29 log](maintenance-log.md#2026-11-29---end-of-month-maintenance-inspection) for details. The following dated status and October observations are historical.
+
+## November 15 Maintenance Status
+
+- Windows Update offers no pending updates; the November security update is installed, all three reboot/rename flags are clear, and component cleanup is not recommended. Veeam remains on the latest listed public build, `13.1.2.57`.
+- The November 14 primary backup aborted during an ESET PROTECT-initiated Windows restart. BDC and Lmr failed in both primary and NAS4 copy; replication completed all 10 tasks. Confirm fresh points for both VMs in the next primary and copy cycle, and review ESET restart scheduling before the next patch cycle.
+- The primary job still logs a 120-point retention setting. E: is Healthy with 2.98 TB free (9.67%), up 482 GB net since October 31 but still below the warning threshold. The aborted run skipped retention; the on-disk chain currently has 1 VBK and 120 VRBs. Do not delete chain files or reduce retention again without review.
+
+See the [maintenance log](maintenance-log.md#2026-11-15---mid-month-update-and-backup-inspection) for evidence and follow-ups. October notes below are historical.
 
 ## Critical Role Notes
 

@@ -2,7 +2,11 @@
 
 Runbooks for the on-prem VMware host `ESX-E`.
 
-Last updated: 2026-10-31
+Last updated: 2026-12-12
+
+## Host Update Status
+
+The management endpoint at `192.168.5.205` still reported ESXi 8.0 Update 3e, build `24674464`, on December 12. [ESXi 8.0 Update 3m](https://knowledge.broadcom.com/external/article/316595/build-numbers-and-versions-of-vmware-esx.html), build `25926933`, was identified as a newer release on November 29. Host SSH refused the connection on November 15 and was left unchanged; it was not retested this round. Before host patching, verify the HPE image/add-ons and storage and network compatibility, confirm primary, NAS4 copy, and replication coverage, and agree a maintenance window and rollback plan. The October 31 ISO and any firmware changes have not been independently verified.
 
 ## Current VM Inventory
 
